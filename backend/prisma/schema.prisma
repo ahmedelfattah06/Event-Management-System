@@ -1,0 +1,185 @@
+// EMS Prisma schema.
+// Default: SQLite (no Docker needed). For PostgreSQL, change provider to "postgresql"
+// and DATABASE_URL to a postgres:// URL, then create a fresh migration.
+// Enums are stored as strings so the same schema works on both providers.
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id                  String   @id @default(cuid())
+  name                String
+  email               String   @unique
+  passwordHash        String
+  phone               String?
+  role                String   @default("ATTENDEE")
+  isActive            Boolean  @default(true)
+  isApproved          Boolean  @default(true)
+  organizationName    String?
+  resetToken          String?
+  resetTokenExpiresAt DateTime?
+  createdAt           DateTime @default(now())
+  updatedAt           DateTime @updatedAt
+
+  events            Event[]
+  bookings          Booking[]
+  staffAssignments  EventStaff[]
+  checkIns          Attendance[]
+  notifications     Notification[]
+
+  @@index([role])
+}
+
+model Event {
+  id                  String   @id @default(cuid())
+  organizerId         String
+  title               String
+  description         String
+  category            String
+  location            String
+  startAt             DateTime
+  endAt               DateTime
+  capacity            Int
+  imageUrl            String?
+  status              String   @default("DRAFT")
+  refundable          Boolean  @default(true)
+  refundDeadlineHours Int      @default(24)
+  createdAt           DateTime @default(now())
+  updatedAt           DateTime @updatedAt
+
+  organizer    User         @relation(fields: [organizerId], references: [id], onDelete: Cascade)
+  ticketTypes  TicketType[]
+  bookings     Booking[]
+  staff        EventStaff[]
+
+  @@index([organizerId])
+  @@index([status, startAt])
+  @@index([category])
+}
+
+model TicketType {
+  id          String   @id @default(cuid())
+  eventId     String
+  name        String
+  price       Float
+  quantity    Int
+  sold        Int      @default(0)
+  held        Int      @default(0)
+  saleStart   DateTime
+  saleEnd     DateTime
+  maxPerOrder Int      @default(6)
+
+  event        Event         @relation(fields: [eventId], references: [id], onDelete: Cascade)
+  bookingItems BookingItem[]
+  tickets      Ticket[]
+
+  @@index([eventId])
+}
+
+model Booking {
+  id          String   @id @default(cuid())
+  userId      String
+  eventId     String
+  totalAmount Float
+  status      String   @default("PENDING")
+  expiresAt   DateTime
+  createdAt   DateTime @default(now())
+
+  user    User          @relation(fields: [userId], references: [id], onDelete: Cascade)
+  event   Event         @relation(fields: [eventId], references: [id], onDelete: Cascade)
+  items   BookingItem[]
+  tickets Ticket[]
+  payment Payment?
+
+  @@index([userId, createdAt])
+  @@index([status, expiresAt])
+  @@index([eventId])
+}
+
+model BookingItem {
+  id           String @id @default(cuid())
+  bookingId    String
+  ticketTypeId String
+  quantity     Int
+  unitPrice    Float
+
+  booking    Booking    @relation(fields: [bookingId], references: [id], onDelete: Cascade)
+  ticketType TicketType @relation(fields: [ticketTypeId], references: [id], onDelete: Cascade)
+
+  @@index([bookingId])
+}
+
+model Ticket {
+  id           String   @id @default(cuid())
+  bookingId    String
+  ticketTypeId String
+  ticketCode   String   @unique
+  qrToken      String   @unique
+  status       String   @default("VALID")
+  holderName   String
+  issuedAt     DateTime @default(now())
+
+  booking    Booking     @relation(fields: [bookingId], references: [id], onDelete: Cascade)
+  ticketType TicketType  @relation(fields: [ticketTypeId], references: [id], onDelete: Cascade)
+  attendance Attendance?
+
+  @@index([bookingId])
+  @@index([status])
+}
+
+model Payment {
+  id             String   @id @default(cuid())
+  bookingId      String   @unique
+  amount         Float
+  method         String   @default("CARD")
+  last4          String?
+  status         String
+  transactionRef String   @unique
+  paidAt         DateTime @default(now())
+
+  booking Booking @relation(fields: [bookingId], references: [id], onDelete: Cascade)
+}
+
+model Attendance {
+  id          String   @id @default(cuid())
+  ticketId    String   @unique
+  staffId     String?
+  checkInTime DateTime @default(now())
+  method      String   @default("QR")
+
+  ticket Ticket @relation(fields: [ticketId], references: [id], onDelete: Cascade)
+  staff  User?  @relation(fields: [staffId], references: [id], onDelete: SetNull)
+
+  @@index([checkInTime])
+}
+
+model EventStaff {
+  eventId String
+  userId  String
+
+  event Event @relation(fields: [eventId], references: [id], onDelete: Cascade)
+  user  User  @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@id([eventId, userId])
+  @@index([userId])
+}
+
+model Notification {
+  id      String   @id @default(cuid())
+  userId  String
+  type    String
+  message String
+  link    String?
+  isRead  Boolean  @default(false)
+  sentAt  DateTime @default(now())
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, isRead])
+}

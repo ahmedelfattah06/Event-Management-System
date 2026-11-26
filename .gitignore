@@ -1,0 +1,15 @@
+node_modules/
+dist/
+.env
+*.db
+*.db-journal
+backend/uploads/*
+!backend/uploads/.gitkeep
+backend/outbox/*
+!backend/outbox/.gitkeep
+frontend/.vite/
+coverage/
+*.log
+.DS_Store
+playwright-report/
+test-results/
