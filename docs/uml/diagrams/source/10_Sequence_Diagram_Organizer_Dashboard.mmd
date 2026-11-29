@@ -1,0 +1,23 @@
+﻿sequenceDiagram
+  autonumber
+  actor O as Organizer
+  participant D as Dashboard page
+  participant API as Express API
+  participant DB as SQLite / Prisma
+
+  O->>D: Open /organizer/events/:id/dashboard
+  loop every 10 seconds (TanStack Query refetchInterval)
+    D->>API: GET /events/:id/dashboard
+    API->>API: Require ORGANIZER / ADMIN and ownership
+    par Totals and stock
+      API->>DB: Aggregate Booking, BookingItem, Ticket, Attendance
+    and Sales timeline
+      API->>DB: Group confirmed bookings by day
+    and Ticket-type split
+      API->>DB: Group TicketType sold and revenue
+    and Gate activity
+      API->>DB: Group Attendance by hour
+    end
+    API-->>D: { totals, salesByDay, byTicketType, checkInsByHour, recentBookings, latestCheckIns }
+    D-->>O: KPIs, revenue chart, type bars, admit marks, recent activity
+  end

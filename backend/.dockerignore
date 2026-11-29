@@ -1,0 +1,14 @@
+node_modules
+dist
+coverage
+uploads
+outbox
+.env
+.env.*
+!.env.example
+*.db
+*.db-journal
+tests
+docs
+Dockerfile
+.dockerignore

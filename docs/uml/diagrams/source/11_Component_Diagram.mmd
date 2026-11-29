@@ -1,0 +1,46 @@
+﻿flowchart LR
+  subgraph Client["Client tier · browser"]
+    Web["Web app<br/>React 18 + Vite"]
+    Router["Router + route guards"]
+    Query["TanStack Query cache"]
+    I18N["i18next<br/>EN / AR + RTL"]
+    Scan["Scanner<br/>html5-qrcode + manual entry"]
+    Web --> Router
+    Router --> Query
+    Web --> I18N
+    Scan --> Query
+  end
+
+  subgraph API["Application tier · Express + TypeScript"]
+    HTTP["HTTP entry<br/>helmet · cors · rate limit · morgan"]
+    MW["Auth middleware<br/>JWT + RBAC + ownership"]
+    Routes["Routes<br/>/auth /events /bookings /payments<br/>/tickets /checkin /admin /notifications"]
+    Services["Domain services<br/>Auth · Event · Booking · Payment<br/>Ticket · Checkin · Dashboard · Admin"]
+    Validation["Zod validation"]
+    PDF["Ticket renderer<br/>PDF + ICS"]
+    Cron["node-cron<br/>hold expiry + event completion"]
+    HTTP --> MW --> Routes
+    Routes --> Validation
+    Routes --> Services
+    Services --> PDF
+    Cron --> Services
+  end
+
+  subgraph Data["Persistence"]
+    Prisma["Prisma Client"]
+    DB[("SQLite by default<br/>PostgreSQL optional")]
+    Files["uploads/ posters<br/>outbox/ mail"]
+    Prisma --> DB
+  end
+
+  subgraph External["External systems"]
+    Pay["Payment gateway<br/>simulated"]
+    Mail["SMTP provider<br/>optional"]
+  end
+
+  Query -->|"HTTPS · /api"| HTTP
+  Services -->|"SQL + transactions"| Prisma
+  API --> Files
+  Services -->|"card result"| Pay
+  Services -->|"sendMail"| Mail
+  Mail -.->|"no SMTP"| Files

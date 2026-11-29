@@ -1,0 +1,10 @@
+﻿stateDiagram-v2
+  [*] --> PENDING: stock held (paid ticket)
+  [*] --> CONFIRMED: free order
+  PENDING --> CONFIRMED: payment succeeds
+  PENDING --> CANCELLED: attendee cancels hold
+  PENDING --> EXPIRED: 10-minute hold elapses
+  CONFIRMED --> CANCELLED: refund inside window
+  CANCELLED --> [*]
+  EXPIRED --> [*]
+  CONFIRMED --> [*]: event attended

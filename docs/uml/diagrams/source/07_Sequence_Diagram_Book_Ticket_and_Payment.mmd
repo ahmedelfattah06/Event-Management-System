@@ -1,0 +1,42 @@
+﻿sequenceDiagram
+  autonumber
+  actor A as Attendee
+  participant UI as React app
+  participant API as Express API
+  participant DB as SQLite / Prisma
+  participant M as Mailer
+
+  A->>UI: Choose quantity and press "Hold tickets"
+  UI->>API: POST /bookings { eventId, items }
+  API->>DB: BEGIN
+  loop each ticket type
+    API->>DB: UPDATE TicketType<br/>SET held = held + qty<br/>WHERE quantity - sold - held >= qty
+    alt no row updated
+      API->>DB: ROLLBACK
+      API-->>UI: 409 SOLD_OUT
+    else row updated
+      API->>DB: INSERT Booking (PENDING, expiresAt = now + 10 min)<br/>INSERT BookingItem
+    end
+  end
+  API->>DB: COMMIT
+  API-->>UI: 201 { booking }
+  UI-->>A: Checkout with 10:00 countdown
+
+  A->>UI: Enter card and pay
+  UI->>API: POST /payments/checkout
+  API->>DB: Load booking and check that it is PENDING and not expired
+  alt card ends 0002
+    API->>DB: UPSERT Payment (FAILED)
+    API-->>UI: 402 CARD_DECLINED
+    Note over UI,A: Hold stays alive, retry is allowed
+  else card succeeds
+    API->>DB: BEGIN
+    API->>DB: UPDATE TicketType SET held = held - qty, sold = sold + qty
+    API->>DB: UPDATE Booking SET status = CONFIRMED
+    API->>DB: UPSERT Payment (SUCCESS, last4)
+    API->>DB: INSERT Ticket rows with signed qrToken
+    API->>DB: COMMIT
+    API->>M: Send confirmation + tickets
+    API-->>UI: 200 { status: SUCCESS, booking }
+    UI-->>A: Tear-open confirmation + QR
+  end

@@ -29,11 +29,11 @@ sequenceDiagram
 
   A->>UI: Enter card and pay
   UI->>API: POST /payments/checkout
-  API->>DB: Load booking; check PENDING and not expired
+  API->>DB: Load booking and check that it is PENDING and not expired
   alt card ends 0002
     API->>DB: UPSERT Payment (FAILED)
     API-->>UI: 402 CARD_DECLINED
-    Note over UI,A: Hold stays alive; retry is allowed
+    Note over UI,A: Hold stays alive, retry is allowed
   else card succeeds
     API->>DB: BEGIN
     API->>DB: UPDATE TicketType SET held = held - qty, sold = sold + qty
@@ -130,3 +130,76 @@ sequenceDiagram
 ```
 
 The same release path is used by cancellation, so stock cannot leak when a hold times out.
+
+## 5. Create an event (with admin approval)
+
+```mermaid
+sequenceDiagram
+  autonumber
+  actor O as Organizer
+  participant W as Event wizard
+  participant API as Express API
+  participant DB as SQLite / Prisma
+  actor A as Admin
+
+  O->>W: Basic info, capacity, poster, ticket types, staff
+  W->>API: POST /events { title, category, startAt, endAt, capacity }
+  API->>DB: INSERT Event (DRAFT, organizerId)
+  API-->>W: 201 { event }
+  W->>API: POST /events/:id/ticket-types (per type)
+  API->>DB: INSERT TicketType
+  W->>API: POST /events/:id/image (multipart)
+  API->>API: multer: JPG / PNG / WebP, max 5 MB
+  API->>DB: UPDATE Event.imageUrl
+  W->>API: POST /events/:id/staff { email }
+  API->>DB: INSERT EventStaff
+  W->>API: POST /events/:id/publish
+  alt organizer approved
+    API->>DB: UPDATE Event SET status = PUBLISHED
+    API-->>W: 200 { event: PUBLISHED }
+  else organizer not approved
+    API->>DB: UPDATE Event SET status = PENDING_APPROVAL
+    API-->>W: 200 { event: PENDING_APPROVAL }
+  end
+
+  A->>API: GET /admin/events?status=PENDING_APPROVAL
+  API-->>A: pending events
+  A->>API: POST /admin/events/:id/approve
+  API->>DB: UPDATE Event SET status = PUBLISHED
+  API-->>A: 200 { event: PUBLISHED }
+  Note over O,A: The event is now public, accepts holds and gate scans
+```
+
+Validation failures (`VALIDATION_ERROR`, `CAPACITY_EXCEEDED`, `START_IN_PAST`,
+`NO_TICKET_TYPES`) reject the step and leave the event in `DRAFT`.
+
+## 6. Organizer dashboard load
+
+```mermaid
+sequenceDiagram
+  autonumber
+  actor O as Organizer
+  participant D as Dashboard page
+  participant API as Express API
+  participant DB as SQLite / Prisma
+
+  O->>D: Open /organizer/events/:id/dashboard
+  loop every 10 seconds (TanStack Query refetchInterval)
+    D->>API: GET /events/:id/dashboard
+    API->>API: Require ORGANIZER / ADMIN and ownership
+    par Totals and stock
+      API->>DB: Aggregate Booking, BookingItem, Ticket, Attendance
+    and Sales timeline
+      API->>DB: Group confirmed bookings by day
+    and Ticket-type split
+      API->>DB: Group TicketType sold and revenue
+    and Gate activity
+      API->>DB: Group Attendance by hour
+    end
+    API-->>D: { totals, salesByDay, byTicketType, checkInsByHour, recentBookings, latestCheckIns }
+    D-->>O: KPIs, revenue chart, type bars, admit marks, recent activity
+  end
+```
+
+`GET /events/:id/attendees` and `GET /events/:id/attendees/export.csv` share the same
+ownership check and power the attendee table and CSV download.

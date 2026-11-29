@@ -13,3 +13,7 @@ coverage/
 .DS_Store
 playwright-report/
 test-results/
+
+# Local tooling artifacts
+.playwright-mcp/
+*.tsbuildinfo

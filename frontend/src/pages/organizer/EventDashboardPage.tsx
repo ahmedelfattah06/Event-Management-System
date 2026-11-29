@@ -25,6 +25,7 @@ import {
 import { describeError, eventsApi } from '../../lib/api';
 import { useFormatters } from '../../lib/format';
 import { useAuth } from '../../context/AuthContext';
+import { AdmitMarks } from '../../components/ui/AdmitMarks';
 import { Button } from '../../components/ui/Button';
 import { BookingStatusChip, Chip, EventStatusChip } from '../../components/ui/Chip';
 import { ErrorState, PageHeader, PageLoader } from '../../components/ui/Feedback';
@@ -233,9 +234,18 @@ export function EventDashboardPage() {
           <p className="mt-1 text-xs muted">
             {t('org.admitted', { checked: number(totals.checkedIn), sold: number(totals.ticketsSold) })}
           </p>
-          <div className="mt-4 h-3 overflow-hidden rounded-full bg-mist">
-            <div className="h-full rounded-full bg-granted transition-[width]" style={{ width: `${checkedPercent}%` }} />
-          </div>
+          <AdmitMarks
+            className="mt-4 h-4"
+            checked={totals.checkedIn}
+            total={totals.ticketsSold}
+            segments={36}
+            label={t('org.admitted', {
+              checked: number(totals.checkedIn),
+              sold: number(totals.ticketsSold),
+            })}
+            filledClassName="bg-granted"
+            emptyClassName="bg-mist"
+          />
           <p className="nums mt-2 text-3xl font-extrabold">{checkedPercent}%</p>
           <div className="mt-4 h-40">
             {activeHours.length > 0 ? (

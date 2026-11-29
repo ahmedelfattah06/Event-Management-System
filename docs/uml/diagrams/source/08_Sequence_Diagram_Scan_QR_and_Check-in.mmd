@@ -1,0 +1,29 @@
+﻿sequenceDiagram
+  autonumber
+  actor S as Gate staff
+  participant SC as Scanner page
+  participant API as Express API
+  participant DB as SQLite / Prisma
+
+  S->>SC: Point camera at QR (or type a code)
+  SC->>API: POST /checkin { qrToken, eventId }
+  API->>API: Verify HMAC signature and decode ticket id
+  alt signature invalid
+    API-->>SC: 200 { code: INVALID }
+  else valid
+    API->>DB: Load ticket, booking, event, attendance
+    alt wrong event
+      API-->>SC: 200 { code: WRONG_EVENT }
+    else cancelled ticket or booking
+      API-->>SC: 200 { code: CANCELLED }
+    else event not published
+      API-->>SC: 200 { code: EVENT_NOT_ACTIVE }
+    else already has attendance
+      API-->>SC: 200 { code: ALREADY_USED }
+    else first scan
+      API->>DB: INSERT Attendance (unique ticketId)
+      API->>DB: UPDATE Ticket SET status = USED
+      API-->>SC: 200 { code: GRANTED, holder, type }
+    end
+  end
+  SC-->>S: Full-screen green / amber / red result

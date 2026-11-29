@@ -1,0 +1,44 @@
+﻿flowchart TD
+  subgraph Attendee["Attendee"]
+    A([Start]) --> B[Open an event and choose quantities]
+    B --> C[Press Book tickets]
+    C --> D[Hold screen with 10:00 countdown]
+    D --> E[Enter card details]
+    E --> F{Payment result}
+    F -->|declined| G[Show decline, keep the hold]
+    G --> E
+    F -->|success| H([Tickets with QR, PDF and calendar file])
+  end
+
+  subgraph API["API · BookingService / PaymentService"]
+    C --> I{Bid available?}
+    I -->|no| J[SOLD_OUT]
+    J --> B
+    I -->|yes| K[Conditional UPDATE held = held + qty]
+    K --> L[Create Booking PENDING and items]
+    L --> M{Total = 0?}
+    M -->|yes| N[Confirm immediately and issue tickets]
+    M -->|no| O[Return booking and expiresAt]
+    F --> P{Card ends 0002?}
+    P -->|yes| Q[Upsert Payment FAILED]
+    P -->|no| R[Release held, increment sold, CONFIRMED, issue tickets]
+  end
+
+  subgraph DB["Persistence"]
+    K -.-> S[(TicketType)]
+    L -.-> T[(Booking + BookingItem)]
+    N -.-> U[(Ticket rows with signed qrToken)]
+    R -.-> U
+    R -.-> V[(Payment SUCCESS)]
+    Q -.-> W[(Payment FAILED)]
+  end
+
+  subgraph Jobs["Background"]
+    X[node-cron every minute] --> Y{expiresAt < now?}
+    Y -->|yes| Z[status = EXPIRED, held -= qty]
+  end
+
+  O -.-> D
+  D -.-> X
+  N --> H
+  R --> H

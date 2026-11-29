@@ -340,7 +340,8 @@
     "markAll": "Mark all as read",
     "empty": "Nothing new.",
     "emptyHint": "Booking updates and gate notices land here.",
-    "unread": "{{count}} unread",
+    "unread_one": "{{count}} unread",
+    "unread_other": "{{count}} unread",
     "markedAll": "All notifications marked as read."
   },
   "org": {

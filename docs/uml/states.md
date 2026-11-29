@@ -11,12 +11,14 @@ stateDiagram-v2
   PENDING_APPROVAL --> DRAFT: admin unpublishes
   PUBLISHED --> DRAFT: admin unpublishes
   PUBLISHED --> CANCELLED: organizer / admin cancels
+  PUBLISHED --> COMPLETED: daily cron after endAt
   DRAFT --> [*]: delete
   CANCELLED --> [*]
+  COMPLETED --> [*]
 ```
 
 Only `PUBLISHED` events appear in public search, accept holds, and accept gate scans.
-`COMPLETED` exists for reporting but is not produced automatically by the demo.
+`COMPLETED` is produced by the daily cron job once `endAt` has passed.
 
 ## Booking
 

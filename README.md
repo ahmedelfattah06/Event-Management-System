@@ -20,6 +20,7 @@ dark themes plus RTL.
 - [Environment](#environment)
 - [Seed accounts](#seed-accounts)
 - [Business rules](#business-rules)
+- [Requirements and test cases](#requirements-and-test-cases)
 - [API](#api)
 - [Tests](#tests)
 - [Project layout](#project-layout)
@@ -132,10 +133,12 @@ frontend defaults to `http://localhost:4000/api`, so `frontend/.env` is optional
 | --- | --- |
 | `npm run dev` | API + web with hot reload |
 | `npm run build` | Type-check and build both apps |
-| `npm run test:all` | 45 API tests + 14 UI tests |
+| `npm run test:all` | 46 API tests + 14 UI tests |
+| `npm run check:i18n` | Verify every UI key exists in both English and Arabic |
 | `npm run db:reset` | Drop, migrate and reseed the demo database |
 | `npm test --prefix backend` | API suite only |
 | `npm test --prefix frontend` | UI suite only |
+| `docker compose up --build` | Full stack: Postgres + API + nginx web |
 
 ## Environment
 
@@ -159,18 +162,36 @@ frontend defaults to `http://localhost:4000/api`, so `frontend/.env` is optional
 | --- | --- |
 | `VITE_API_URL` | `http://localhost:4000/api` |
 
-### PostgreSQL
+### Run the full stack with Docker
+
+The included `docker-compose.yml` builds the API and web images, runs PostgreSQL 16, and
+serves the production React build through nginx:
+
+```bash
+docker compose up --build
+docker compose exec backend npm run db:seed   # demo data, once
+```
+
+- Web: <http://localhost:5173>
+- API: <http://localhost:4000/api> · health: <http://localhost:4000/health>
+- Adminer (optional): `docker compose --profile tools up -d adminer` → <http://localhost:8080>
+
+The backend image patches the Prisma provider to `postgresql` at build time and runs
+`prisma db push` on start, so no manual migration step is needed. Uploads and the dev
+outbox live in named volumes. Set `JWT_SECRET` and `QR_SECRET` in the environment (or a
+root `.env` file) before using this beyond a demo.
+
+The default local workflow above (`npm run dev`, SQLite) does not need Docker.
+
+### PostgreSQL without Docker
 
 The schema avoids Prisma enums so it can move to Postgres. To do so:
 
 1. Set `provider = "postgresql"` in `backend/prisma/schema.prisma`.
 2. Set `DATABASE_URL="postgresql://ems:ems@localhost:5432/ems?schema=public"`.
-3. Start the bundled database: `docker compose up -d db`.
+3. Start just the database: `docker compose up -d db` (or use your own server).
 4. Create a fresh migration: `npx prisma migrate dev --name init` (inside `backend`).
 5. Seed: `npm run db:seed --prefix backend`.
-
-A `docker-compose.yml` with Postgres and Adminer is included; the app itself runs with
-`npm run dev`.
 
 ## Seed accounts
 
@@ -225,6 +246,15 @@ are stored.
 - **Email.** Confirmation, ticket and refund mail goes through SMTP when configured;
   otherwise it is written to `backend/outbox` and logged, so the flow works offline.
 
+## Requirements and test cases
+
+- [Requirements specification](docs/requirements.md) — actors, functional and non-functional
+  requirements, business rules, user stories and a traceability matrix.
+- [Test cases](docs/test-cases.md) — TC-1…TC-7 manual acceptance scripts and the mapping to
+  the automated suites.
+- [UML documentation](docs/uml/README.md) — use cases, class, object, activity, sequence,
+  state, component, deployment and ER diagrams, plus the rendered PNG/PDF package.
+
 ## API
 
 Full reference: [`backend/docs/API.md`](backend/docs/API.md).
@@ -250,16 +280,19 @@ flowchart LR
 npm run test:all
 ```
 
-- **API — 45 tests** (`backend/tests/api.test.ts`), run against a disposable SQLite
+- **API — 46 tests** (`backend/tests/api.test.ts`), run against a disposable SQLite
   database that is reset before the suite. Covers auth, validation, RBAC, event lifecycle,
   publishing and approval, search, holds, per-order limits, sale windows, free orders,
   declined-card retry, QR data/PDF/ICS, QR tampering, wrong-event scans, ten parallel scans
-  for one ticket, manual code and email check-in, staff permissions, refunds and deadlines,
-  dashboards, CSV export, admin stats, self-change protection, deactivation, notifications,
-  and **20 buyers racing for the last 5 tickets** (exactly 5 succeed, 15 get `SOLD_OUT`,
-  and `sold + held` never exceeds stock).
+  for one ticket, manual code and email check-in, staff permissions, poster upload
+  restrictions, refunds and deadlines, dashboards, CSV export, admin stats, self-change
+  protection, deactivation, notifications, and **20 buyers racing for the last 5 tickets**
+  (exactly 5 succeed, 15 get `SOLD_OUT`, and `sold + held` never exceeds stock).
 - **UI — 14 tests** (`frontend/src/**/*.test.ts(x)`): button states, status-chip mapping,
   ticket primitive, empty/error states, countdown formatting, map links.
+
+Manual acceptance scripts TC-1…TC-7 live in [docs/test-cases.md](docs/test-cases.md).
+`npm run check:i18n` verifies that all 500+ UI keys exist in both English and Arabic.
 
 ## Project layout
 
@@ -277,22 +310,28 @@ EMD/
 │  ├─ tests/             Vitest + Supertest
 │  ├─ docs/API.md
 │  ├─ uploads/           seeded poster SVGs
-│  └─ outbox/            dev email output
+│  ├─ outbox/            dev email output
+│  └─ Dockerfile
 ├─ frontend/
-│  └─ src/
-│     ├─ pages/          public, auth, organizer, admin, scanner
-│     ├─ components/     layout, event cards, UI primitives
-│     ├─ context/        auth, theme
-│     ├─ hooks/          countdown
-│     ├─ lib/            API client, types, formatters, i18n
-│     ├─ locales/        en.json, ar.json
-│     └─ test/           setup
+│  ├─ src/
+│  │  ├─ pages/          public, auth, organizer, admin, scanner
+│  │  ├─ components/     layout, event cards, UI primitives
+│  │  ├─ context/        auth, theme
+│  │  ├─ hooks/          countdown
+│  │  ├─ lib/            API client, types, formatters, i18n
+│  │  ├─ locales/        en.json, ar.json
+│  │  └─ test/           setup
+│  ├─ Dockerfile
+│  └─ nginx.conf
 ├─ docs/
 │  ├─ design-plan.md
-│  ├─ uml/               architecture, ERD, use cases, sequences, states
+│  ├─ requirements.md    SRS, actors, FR/NFR, user stories
+│  ├─ test-cases.md      TC-1..TC-7 + automated coverage map
+│  ├─ uml/               architecture, ERD, use cases, class, object,
+│  │                     activity, sequences, states, component, deployment
 │  └─ screenshots/
 ├─ scripts/check-i18n.cjs
-└─ docker-compose.yml    Postgres + Adminer (optional)
+└─ docker-compose.yml    Postgres + API + web (Adminer under the tools profile)
 ```
 
 ## Architecture
@@ -322,8 +361,11 @@ flowchart LR
 ```
 
 Deeper diagrams: [architecture](docs/uml/architecture.md),
-[use cases](docs/uml/use-cases.md), [sequences](docs/uml/sequences.md),
-[states](docs/uml/states.md).
+[use cases](docs/uml/use-cases.md), [class](docs/uml/class.md),
+[activity](docs/uml/activity.md), [component](docs/uml/component.md),
+[deployment](docs/uml/deployment.md), [sequences](docs/uml/sequences.md),
+[states](docs/uml/states.md), and the [rendered diagram package](docs/uml/diagrams/README.md)
+(PNG + combined PDF).
 
 ## Data model
 
@@ -417,14 +459,15 @@ See [`docs/design-plan.md`](docs/design-plan.md) for the wireframes and review n
   digits are kept. The decline card is a fixed test value.
 - **Email is optional.** Without SMTP, messages are written to `backend/outbox` and logged
   so the flow is fully testable offline.
-- **Seeded posters are local SVGs.** They stand in for real event photography and keep the
-  repo self-contained.
+- **Seeded posters are generated SVGs.** They stand in for real event photography and keep the
+  repo self-contained. Organizer uploads accept JPEG, PNG and WebP only (no SVG), so an
+  uploaded file can never carry script into the browser.
 - **One currency.** All money is EGP, stored as a float for demo simplicity.
 - **SQLite is the default** to make the project runnable with one command; the schema and
   queries are kept PostgreSQL-compatible, but a fresh migration is required after changing
   the provider.
-- **Event completion is manual.** The demo does not auto-transition events to `COMPLETED`
-  after they end; the status exists for reporting.
+- **Event completion is automatic.** A daily cron job marks `PUBLISHED` events whose `endAt`
+  has passed as `COMPLETED`, so reporting stays accurate without manual intervention.
 - **The scanner uses the browser camera** via `html5-qrcode`. On a machine without a
   camera, manual ticket-code and email lookup remain fully functional.
 - **JWT is stateless.** Deactivating an account blocks new logins immediately; an already

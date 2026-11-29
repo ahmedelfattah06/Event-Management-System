@@ -1,4 +1,5 @@
 import { execSync } from 'node:child_process';
+import fs from 'node:fs';
 import path from 'node:path';
 import request from 'supertest';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
@@ -384,6 +385,47 @@ describe('event lifecycle', () => {
       .set(auth(organizer.token));
     expect(res.status).toBe(400);
     expect(res.body.error.code).toBe('NO_TICKET_TYPES');
+  });
+
+  it('accepts raster posters and rejects SVG uploads', async () => {
+    const startAt = new Date(Date.now() + 5 * 24 * 60 * 60 * 1000);
+    const created = await request(app)
+      .post('/api/events')
+      .set(auth(organizer.token))
+      .send({
+        title: 'Poster Upload',
+        description: 'An event used to verify the poster upload restrictions.',
+        category: 'exhibition',
+        location: 'Gallery, Cairo',
+        startAt,
+        endAt: new Date(startAt.getTime() + 60 * 60 * 1000),
+        capacity: 20,
+      });
+    const id = created.body.event.id as string;
+
+    const accepted = await request(app)
+      .post(`/api/events/${id}/image`)
+      .set(auth(organizer.token))
+      .attach(
+        'image',
+        Buffer.from('89504e470d0a1a0a0000000d49484452000000010000000108060000001f15c489', 'hex'),
+        { filename: 'poster.png', contentType: 'image/png' },
+      );
+    expect(accepted.status).toBe(200);
+    expect(accepted.body.imageUrl).toContain('/uploads/');
+
+    const uploaded = path.join(process.cwd(), 'uploads', path.basename(accepted.body.imageUrl as string));
+    if (fs.existsSync(uploaded)) fs.unlinkSync(uploaded);
+
+    const rejected = await request(app)
+      .post(`/api/events/${id}/image`)
+      .set(auth(organizer.token))
+      .attach('image', Buffer.from('<svg xmlns="http://www.w3.org/2000/svg"></svg>'), {
+        filename: 'poster.svg',
+        contentType: 'image/svg+xml',
+      });
+    expect(rejected.status).toBe(400);
+    expect(rejected.body.error.code).toBe('UPLOAD_ERROR');
   });
 
   it('rejects ticket quantities beyond capacity', async () => {

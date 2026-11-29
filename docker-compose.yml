@@ -1,14 +1,19 @@
-# Optional PostgreSQL for EMS. The app runs on SQLite by default; use this when you want
-# to exercise the PostgreSQL-compatible path.
+# EMS full stack: PostgreSQL + Express API + nginx-served React build.
 #
-#   docker compose up -d db
-#   DATABASE_URL="postgresql://ems:ems@localhost:5432/ems?schema=public"
+#   docker compose up --build
+#   docker compose exec backend npm run db:seed
 #
-# Then switch the Prisma provider to "postgresql" and create a fresh migration.
+# Then open http://localhost:5173. The API is at http://localhost:4000/api and the
+# health check at http://localhost:4000/health.
+#
+# The default local workflow (`npm run dev`) still uses SQLite and needs no Docker.
+# For a Postgres database without Docker, see the "PostgreSQL" section in README.md.
+
+name: ems
+
 services:
   db:
     image: postgres:16-alpine
-    container_name: ems-db
     restart: unless-stopped
     environment:
       POSTGRES_USER: ems
@@ -24,10 +29,57 @@ services:
       timeout: 5s
       retries: 10
 
+  backend:
+    build:
+      context: ./backend
+      args:
+        PRISMA_PROVIDER: postgresql
+    restart: unless-stopped
+    environment:
+      NODE_ENV: production
+      PORT: 4000
+      DATABASE_URL: postgresql://ems:ems@db:5432/ems?schema=public
+      JWT_SECRET: ${JWT_SECRET:-ems-docker-jwt-secret-change-me}
+      JWT_EXPIRES_IN: 7d
+      QR_SECRET: ${QR_SECRET:-ems-docker-qr-secret-change-me}
+      FRONTEND_URL: http://localhost:5173
+      BACKEND_URL: http://localhost:4000
+      SMTP_HOST: ${SMTP_HOST:-}
+      SMTP_PORT: ${SMTP_PORT:-587}
+      SMTP_SECURE: ${SMTP_SECURE:-false}
+      SMTP_USER: ${SMTP_USER:-}
+      SMTP_PASS: ${SMTP_PASS:-}
+      SMTP_FROM: "${SMTP_FROM:-EMS <no-reply@ems.local>}"
+    depends_on:
+      db:
+        condition: service_healthy
+    ports:
+      - "4000:4000"
+    volumes:
+      - ems-uploads:/app/uploads
+      - ems-outbox:/app/outbox
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- http://localhost:4000/health || exit 1"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+      start_period: 20s
+
+  frontend:
+    build:
+      context: ./frontend
+      args:
+        VITE_API_URL: ${VITE_API_URL:-http://localhost:4000/api}
+    restart: unless-stopped
+    depends_on:
+      - backend
+    ports:
+      - "5173:80"
+
   adminer:
     image: adminer:4
-    container_name: ems-adminer
     restart: unless-stopped
+    profiles: ["tools"]
     depends_on:
       db:
         condition: service_healthy
@@ -36,3 +88,5 @@ services:
 
 volumes:
   ems-pgdata:
+  ems-uploads:
+  ems-outbox:

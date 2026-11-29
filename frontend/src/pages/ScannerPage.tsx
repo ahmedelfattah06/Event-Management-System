@@ -22,6 +22,7 @@ import { checkinApi, describeError, eventsApi } from '../lib/api';
 import { useAuth } from '../context/AuthContext';
 import { roleHome } from './auth/LoginPage';
 import { useFormatters } from '../lib/format';
+import { AdmitMarks } from '../components/ui/AdmitMarks';
 import type { CheckinResult, StaffEvent } from '../lib/types';
 
 interface SessionScan {
@@ -44,6 +45,49 @@ const resultTheme: Record<
 
 const SCANNER_ELEMENT = 'ems-scanner-region';
 
+const RESULT_VISIBLE_MS = 2500;
+const DUPLICATE_SCAN_MS = 3000;
+const MAX_SESSION_SCANS = 10;
+
+/** Short WebAudio beep: high and single for a grant, low and double for a rejection. */
+function playGateTone(code: CheckinResult['code']) {
+  try {
+    const AudioCtor =
+      window.AudioContext ??
+      (window as unknown as { webkitAudioContext?: typeof AudioContext }).webkitAudioContext;
+    if (!AudioCtor) return;
+    const ctx = new AudioCtor();
+    const good = code === 'GRANTED';
+    const tones = good ? [880] : [320, 240];
+    tones.forEach((frequency, index) => {
+      const start = ctx.currentTime + index * 0.16;
+      const duration = good ? 0.18 : 0.12;
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      osc.type = 'sine';
+      osc.frequency.value = frequency;
+      gain.gain.setValueAtTime(0.0001, start);
+      gain.gain.exponentialRampToValueAtTime(0.18, start + 0.01);
+      gain.gain.exponentialRampToValueAtTime(0.0001, start + duration);
+      osc.start(start);
+      osc.stop(start + duration + 0.02);
+    });
+    window.setTimeout(() => void ctx.close(), good ? 350 : 520);
+  } catch {
+    /* Audio is a progressive enhancement: some browsers block it until a gesture. */
+  }
+}
+
+function vibrate(code: CheckinResult['code']) {
+  try {
+    navigator.vibrate?.(code === 'GRANTED' ? [40] : [80, 60, 80]);
+  } catch {
+    /* Vibration is optional. */
+  }
+}
+
 export function ScannerPage() {
   const { t } = useTranslation();
   const { user } = useAuth();
@@ -64,6 +108,7 @@ export function ScannerPage() {
   const busyRef = useRef(false);
   const eventIdRef = useRef('');
   const resultTimer = useRef<number | null>(null);
+  const lastScanRef = useRef<{ value: string; at: number }>({ value: '', at: 0 });
   const handleDecodedRef = useRef<(text: string) => void>(() => {});
 
   const eventsQuery = useQuery({
@@ -183,6 +228,15 @@ export function ScannerPage() {
   const runCheckin = useCallback(
     async (value: string, method: 'QR' | 'MANUAL') => {
       if (busyRef.current || !eventIdRef.current) return;
+      const now = Date.now();
+      if (
+        method === 'QR' &&
+        lastScanRef.current.value === value &&
+        now - lastScanRef.current.at < DUPLICATE_SCAN_MS
+      ) {
+        return;
+      }
+      lastScanRef.current = { value, at: now };
       busyRef.current = true;
       await pauseCamera();
       try {
@@ -194,6 +248,8 @@ export function ScannerPage() {
               : checkinApi.manual({ ticketCode: value, eventId: eventIdRef.current });
         const outcome = await payload;
         setResult(outcome);
+        playGateTone(outcome.code);
+        vibrate(outcome.code);
         setScans((previous) =>
           [
             {
@@ -202,21 +258,18 @@ export function ScannerPage() {
               at: new Date().toISOString(),
             },
             ...previous,
-          ].slice(0, 8),
+          ].slice(0, MAX_SESSION_SCANS),
         );
         if (outcome.code === 'GRANTED') {
           setManualValue('');
           void eventsQuery.refetch();
         }
         if (resultTimer.current) window.clearTimeout(resultTimer.current);
-        resultTimer.current = window.setTimeout(
-          () => {
-            setResult(null);
-            busyRef.current = false;
-            void resumeCamera();
-          },
-          outcome.code === 'GRANTED' ? 4000 : 6000,
-        );
+        resultTimer.current = window.setTimeout(() => {
+          setResult(null);
+          busyRef.current = false;
+          void resumeCamera();
+        }, RESULT_VISIBLE_MS);
       } catch (err) {
         toast.error(describeError(err, t));
         busyRef.current = false;
@@ -421,14 +474,18 @@ export function ScannerPage() {
                   / {selected ? number(selected.sold) : 0}
                 </span>
               </p>
-              <div className="mt-2 h-2 overflow-hidden rounded-full bg-white/10">
-                <div
-                  className="h-full rounded-full bg-[#12A66A] transition-[width]"
-                  style={{
-                    width: `${selected && selected.sold ? Math.min(100, Math.round((selected.checkedIn / selected.sold) * 100)) : 0}%`,
-                  }}
-                />
-              </div>
+              <AdmitMarks
+                className="mt-2 h-3"
+                checked={selected?.checkedIn ?? 0}
+                total={selected?.sold ?? 0}
+                segments={32}
+                label={t('scanner.checkedInOf', {
+                  checked: number(selected?.checkedIn ?? 0),
+                  sold: number(selected?.sold ?? 0),
+                })}
+                filledClassName="bg-[#12A66A]"
+                emptyClassName="bg-white/15"
+              />
               <p className="mt-2 text-xs text-white/55">
                 {t('scanner.checkedInOf', {
                   checked: number(selected?.checkedIn ?? 0),

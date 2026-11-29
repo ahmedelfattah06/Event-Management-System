@@ -1,0 +1,47 @@
+﻿flowchart TD
+  subgraph Staff["Gate staff"]
+    A([Start]) --> B[Choose the event in the scanner]
+    B --> C{Input method}
+    C -->|camera| D[Scan the QR code]
+    C -->|manual| E[Type ticket code or email]
+    D --> F[Full-screen result]
+    E --> F
+  end
+
+  subgraph API["API · CheckinService"]
+    D --> G{Assigned to this event?}
+    E --> G
+    G -->|no| H[403 FORBIDDEN]
+    G -->|yes| I{Event PUBLISHED?}
+    I -->|no| J[EVENT_NOT_ACTIVE]
+    I -->|yes| K{Signature valid?}
+    K -->|no| L[INVALID]
+    K -->|yes| M{Ticket exists?}
+    M -->|no| L
+    M -->|yes| N{Same event?}
+    N -->|no| O[WRONG_EVENT]
+    N -->|yes| P{Booking or ticket cancelled?}
+    P -->|yes| Q[CANCELLED]
+    P -->|no| R{Attendance already exists?}
+    R -->|yes| S[ALREADY_USED with previous time]
+    R -->|no| T[Conditional UPDATE status = USED]
+    T --> U{One row updated?}
+    U -->|no| S
+    U -->|yes| V[INSERT Attendance unique ticketId]
+    V --> W[GRANTED with holder and ticket type]
+  end
+
+  subgraph DB["Persistence"]
+    T -.-> X[(Ticket)]
+    V -.-> Y[(Attendance)]
+  end
+
+  F --> F1{Result}
+  F1 -->|green| Z([Admit])
+  F1 -->|amber or red| Z1([Refuse and explain])
+  W --> F1
+  L --> F1
+  O --> F1
+  Q --> F1
+  S --> F1
+  J --> F1

@@ -1,9 +1,21 @@
+/**
+ * i18n consistency check.
+ *
+ * Verifies that every statically used translation key exists in both English and Arabic,
+ * treating plural families (`key_one`, `key_other`, `key_zero`, ...) as one key. Exits with
+ * code 1 when a real key is missing or when the two locales drift apart.
+ *
+ * Usage: npm run check:i18n
+ */
 const fs = require('fs');
 const path = require('path');
 
 const root = process.cwd();
 const en = require(path.join(root, 'frontend/src/locales/en.json'));
 const ar = require(path.join(root, 'frontend/src/locales/ar.json'));
+
+const PLURAL = /_(zero|one|two|few|many|other)$/;
+const baseKey = (key) => key.replace(PLURAL, '');
 
 const flatten = (obj, prefix = '') =>
   Object.entries(obj).reduce((acc, [key, value]) => {
@@ -13,6 +25,8 @@ const flatten = (obj, prefix = '') =>
 
 const enFlat = flatten(en);
 const arFlat = flatten(ar);
+const enBases = new Set(Object.keys(enFlat).map(baseKey));
+const arBases = new Set(Object.keys(arFlat).map(baseKey));
 
 const files = [];
 (function walk(dir) {
@@ -34,14 +48,28 @@ for (const file of files) {
   while ((match = dre.exec(src))) dynamic.add(match[1]);
 }
 
-const missingEn = [...used].filter((k) => !(k in enFlat)).sort();
-const missingAr = [...used].filter((k) => !(k in arFlat)).sort();
-const enOnly = Object.keys(enFlat).filter((k) => !(k in arFlat));
-const arOnly = Object.keys(arFlat).filter((k) => !(k in enFlat));
+const missingEn = [...used].filter((key) => !enBases.has(baseKey(key))).sort();
+const missingAr = [...used].filter((key) => !arBases.has(baseKey(key))).sort();
+const enOnly = [...enBases].filter((key) => !arBases.has(key)).sort();
+const arOnly = [...arBases].filter((key) => !enBases.has(key)).sort();
 
-console.log('USED', used.size);
-console.log('MISSING_EN', JSON.stringify(missingEn, null, 1));
-console.log('MISSING_AR', JSON.stringify(missingAr, null, 1));
-console.log('EN_ONLY', JSON.stringify(enOnly));
-console.log('AR_ONLY', JSON.stringify(arOnly));
-console.log('DYNAMIC', JSON.stringify([...dynamic]));
+console.log(`Used keys: ${used.size} (${dynamic.size} dynamic patterns skipped)`);
+if (dynamic.size) console.log('Dynamic (not checked):', [...dynamic].sort().join(', '));
+
+const failures = [];
+if (missingEn.length) failures.push(['Missing in en.json', missingEn]);
+if (missingAr.length) failures.push(['Missing in ar.json', missingAr]);
+if (enOnly.length) failures.push(['English-only keys', enOnly]);
+if (arOnly.length) failures.push(['Arabic-only keys', arOnly]);
+
+for (const [label, keys] of failures) {
+  console.error(`\n${label}:`);
+  for (const key of keys) console.error(`  - ${key}`);
+}
+
+if (failures.length) {
+  console.error(`\ni18n check failed with ${failures.length} problem group(s).`);
+  process.exit(1);
+}
+
+console.log('i18n check passed.');

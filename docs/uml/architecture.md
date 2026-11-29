@@ -49,7 +49,7 @@ flowchart TB
   S --> PDF["lib/pdf.ts"]
   S --> ICS["lib/ics.ts"]
   S --> M["lib/mailer.ts"]
-  S --> T["lib/tx.ts<br/>SQLITE_BUSY retry"]
+  S --> T["booking.service.ts + payment.service.ts<br/>runTx: SQLITE_BUSY retry"]
 ```
 
 ## Frontend structure

@@ -2,17 +2,16 @@ import fs from 'fs';
 import path from 'path';
 import crypto from 'crypto';
 import multer from 'multer';
+import { AppError } from '../lib/errors';
 
 export const uploadsDir = path.resolve(__dirname, '../../uploads');
 fs.mkdirSync(uploadsDir, { recursive: true });
 
-const allowed = new Set(['image/jpeg', 'image/png', 'image/webp', 'image/gif', 'image/svg+xml']);
+const allowed = new Set(['image/jpeg', 'image/png', 'image/webp']);
 const extFor: Record<string, string> = {
   'image/jpeg': '.jpg',
   'image/png': '.png',
   'image/webp': '.webp',
-  'image/gif': '.gif',
-  'image/svg+xml': '.svg',
 };
 
 const storage = multer.diskStorage({
@@ -28,7 +27,7 @@ export const upload = multer({
   limits: { fileSize: 5 * 1024 * 1024 },
   fileFilter: (_req, file, cb) => {
     if (!allowed.has(file.mimetype)) {
-      cb(new Error('Upload a JPG, PNG, WebP, GIF or SVG image.'));
+      cb(new AppError(400, 'UPLOAD_ERROR', 'Upload a JPG, PNG or WebP image.'));
       return;
     }
     cb(null, true);

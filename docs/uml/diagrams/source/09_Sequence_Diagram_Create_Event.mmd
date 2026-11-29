@@ -1,0 +1,34 @@
+﻿sequenceDiagram
+  autonumber
+  actor O as Organizer
+  participant W as Event wizard
+  participant API as Express API
+  participant DB as SQLite / Prisma
+  actor A as Admin
+
+  O->>W: Basic info, capacity, poster, ticket types, staff
+  W->>API: POST /events { title, category, startAt, endAt, capacity }
+  API->>DB: INSERT Event (DRAFT, organizerId)
+  API-->>W: 201 { event }
+  W->>API: POST /events/:id/ticket-types (per type)
+  API->>DB: INSERT TicketType
+  W->>API: POST /events/:id/image (multipart)
+  API->>API: multer: JPG / PNG / WebP, max 5 MB
+  API->>DB: UPDATE Event.imageUrl
+  W->>API: POST /events/:id/staff { email }
+  API->>DB: INSERT EventStaff
+  W->>API: POST /events/:id/publish
+  alt organizer approved
+    API->>DB: UPDATE Event SET status = PUBLISHED
+    API-->>W: 200 { event: PUBLISHED }
+  else organizer not approved
+    API->>DB: UPDATE Event SET status = PENDING_APPROVAL
+    API-->>W: 200 { event: PENDING_APPROVAL }
+  end
+
+  A->>API: GET /admin/events?status=PENDING_APPROVAL
+  API-->>A: pending events
+  A->>API: POST /admin/events/:id/approve
+  API->>DB: UPDATE Event SET status = PUBLISHED
+  API-->>A: 200 { event: PUBLISHED }
+  Note over O,A: The event is now public, accepts holds and gate scans

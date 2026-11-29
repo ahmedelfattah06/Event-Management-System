@@ -1,0 +1,6 @@
+﻿stateDiagram-v2
+  [*] --> VALID: payment confirmed
+  VALID --> USED: first successful scan
+  VALID --> CANCELLED: booking refunded
+  USED --> [*]
+  CANCELLED --> [*]
