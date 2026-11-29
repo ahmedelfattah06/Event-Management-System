@@ -1,0 +1,77 @@
+- generic [ref=f29e3]:
+  - complementary [ref=f29e4]:
+    - link "EMS home" [ref=f29e5] [cursor=pointer]:
+      - /url: /admin
+      - generic [ref=f29e13]: EMS
+    - paragraph [ref=f29e14]: Admin
+    - navigation "Admin" [ref=f29e15]:
+      - link "Overview" [ref=f29e16] [cursor=pointer]:
+        - /url: /admin
+      - link "Users" [ref=f29e22] [cursor=pointer]:
+        - /url: /admin/users
+      - link "Approvals" [ref=f29e28] [cursor=pointer]:
+        - /url: /admin/approvals
+      - link "Events" [ref=f29e32] [cursor=pointer]:
+        - /url: /admin/events
+      - link "Scanner" [ref=f29e35] [cursor=pointer]:
+        - /url: /scanner
+    - generic [ref=f29e41]:
+      - generic [ref=f29e42]:
+        - generic [ref=f29e43]: D
+        - generic [ref=f29e44]:
+          - paragraph [ref=f29e45]: Dina Fahmy
+          - paragraph [ref=f29e46]: admin@ems.com
+      - generic [ref=f29e47]:
+        - button "Language" [ref=f29e48] [cursor=pointer]:
+          - generic [ref=f29e53]: AR
+        - button "Theme" [ref=f29e54] [cursor=pointer]
+      - link "Back to site" [ref=f29e57] [cursor=pointer]:
+        - /url: /
+  - main [ref=f29e61]:
+    - generic [ref=f29e62]:
+      - generic [ref=f29e63]:
+        - generic [ref=f29e64]:
+          - heading "Approvals" [level=1] [ref=f29e65]
+          - paragraph [ref=f29e66]: Organizer accounts and events that need a decision.
+        - generic [ref=f29e67]:
+          - generic [ref=f29e80]: 2 items waiting
+          - button "Refresh" [ref=f29e68] [cursor=pointer]
+      - generic [ref=f29e76]:
+        - generic [ref=f29e81]:
+          - generic [ref=f29e82]:
+            - heading "Organizer accounts" [level=2] [ref=f29e83]
+            - generic [ref=f29e89]: "1"
+          - list [ref=f29e90]:
+            - listitem [ref=f29e91]:
+              - generic [ref=f29e92]:
+                - generic [ref=f29e93]: T
+                - generic [ref=f29e94]:
+                  - paragraph [ref=f29e95]:
+                    - text: Tarek Mostafa
+                    - generic [ref=f29e96]: Organizer account
+                  - paragraph [ref=f29e97]: pending@ems.com
+                  - paragraph [ref=f29e98]: Delta Events · +20 101 222 3344
+                  - paragraph [ref=f29e99]: Registered 29 Nov 2026 · 1 event
+              - button "Approve" [ref=f29e100] [cursor=pointer]
+        - generic [ref=f29e104]:
+          - generic [ref=f29e105]:
+            - heading "Events waiting for approval" [level=2] [ref=f29e106]
+            - generic [ref=f29e109]: "1"
+          - list [ref=f29e110]:
+            - listitem [ref=f29e111]:
+              - generic [ref=f29e112]:
+                - generic [ref=f29e114]:
+                  - generic [ref=f29e115]:
+                    - heading "Nile Rooftop Sessions · جلسات سطح النيل" [level=3] [ref=f29e116]
+                    - generic [ref=f29e117]: Waiting for approval
+                  - paragraph [ref=f29e118]: Delta Events · pending@ems.com
+                  - generic [ref=f29e119]:
+                    - generic [ref=f29e120]: Sun 3 Jan, 20:00
+                    - generic [ref=f29e123]: Zamalek Rooftop, Cairo · سطح الزمالك، القاهرة
+                    - generic [ref=f29e128]: 0 / 120 sold
+                  - generic [ref=f29e131]: Rooftop seat · مقعد السطح · 120
+                - generic [ref=f29e133]:
+                  - link [ref=f29e134] [cursor=pointer]:
+                    - /url: /events/cmx14hxss001b72owkupti99m
+                    - button "View public page" [ref=f29e135]
+                  - button "Approve and publish" [ref=f29e140] [cursor=pointer]

@@ -1,0 +1,221 @@
+- generic [ref=f7e3]:
+  - banner [ref=f7e4]:
+    - generic [ref=f7e5]:
+      - link "EMS home" [ref=f7e7] [cursor=pointer]:
+        - /url: /
+        - generic [ref=f7e15]: EMS
+      - generic [ref=f7e16]:
+        - button "Account menu" [ref=f7e125] [cursor=pointer]:
+          - generic [ref=f7e126]: A
+        - button "Menu" [ref=f7e20] [cursor=pointer]
+  - main [ref=f7e24]:
+    - generic [ref=f7e27]:
+      - heading "The whole city, one ticket away." [level=1] [ref=f7e28]
+      - paragraph [ref=f7e29]: Concerts, conferences, derbies and quiet workshops. Find what's on, book in a minute, and keep every ticket in one place.
+      - generic [ref=f7e31]:
+        - textbox "Search" [ref=f7e33]:
+          - /placeholder: Search events, venues or cities
+        - combobox "Category" [ref=f7e34]:
+          - option "All categories" [selected]
+          - option "Conference"
+          - option "Workshop"
+          - option "Concert"
+          - option "Sports"
+          - option "Exhibition"
+        - textbox "Date" [ref=f7e36]
+        - button "Search events" [ref=f7e37] [cursor=pointer]
+      - generic [ref=f7e38]:
+        - link "Conference" [ref=f7e39] [cursor=pointer]:
+          - /url: /events?category=conference
+        - link "Workshop" [ref=f7e40] [cursor=pointer]:
+          - /url: /events?category=workshop
+        - link "Concert" [ref=f7e41] [cursor=pointer]:
+          - /url: /events?category=concert
+        - link "Sports" [ref=f7e42] [cursor=pointer]:
+          - /url: /events?category=sports
+        - link "Exhibition" [ref=f7e43] [cursor=pointer]:
+          - /url: /events?category=exhibition
+    - generic [ref=f7e44]:
+      - generic [ref=f7e45]:
+        - heading "Happening soon" [level=2] [ref=f7e47]
+        - link "See all events" [ref=f7e48] [cursor=pointer]:
+          - /url: /events
+      - generic [ref=f7e51]:
+        - link "Ramadan Nights Exhibition · ليالي رمضان" [ref=f7e130] [cursor=pointer]:
+          - /url: /events/cmwzqewft000u72388gv7lzy2
+          - generic [ref=f7e131]:
+            - generic [ref=f7e134]:
+              - generic [ref=f7e135]: Exhibition
+              - generic [ref=f7e137]:
+                - generic [ref=f7e138]: "04"
+                - generic [ref=f7e139]: Dec
+            - generic [ref=f7e140]:
+              - generic [ref=f7e141]:
+                - generic [ref=f7e142]: Fri 4 Dec
+                - generic [ref=f7e143]: 19:00
+              - heading "Ramadan Nights Exhibition · ليالي رمضان" [level=3] [ref=f7e144]
+              - paragraph [ref=f7e145]:
+                - generic [ref=f7e149]: Old Zagazig Cultural Quarter · حي الزقازيق القديم
+            - generic [ref=f7e150]:
+              - generic [ref=f7e151]:
+                - paragraph [ref=f7e152]: Price
+                - paragraph [ref=f7e153]: From EGP 0
+              - generic [ref=f7e154]: 796 tickets available
+        - link "Arabic Calligraphy Workshop · ورشة الخط العربي" [ref=f7e156] [cursor=pointer]:
+          - /url: /events/cmwzqewf4000l7238srx0fagg
+          - generic [ref=f7e157]:
+            - generic [ref=f7e160]:
+              - generic [ref=f7e161]: Workshop
+              - generic [ref=f7e163]:
+                - generic [ref=f7e164]: "06"
+                - generic [ref=f7e165]: Dec
+            - generic [ref=f7e166]:
+              - generic [ref=f7e167]:
+                - generic [ref=f7e168]: Sun 6 Dec
+                - generic [ref=f7e169]: 10:00
+              - heading "Arabic Calligraphy Workshop · ورشة الخط العربي" [level=3] [ref=f7e170]
+              - paragraph [ref=f7e171]:
+                - generic [ref=f7e175]: Bibliotheca Alexandrina, Alexandria · مكتبة الإسكندرية
+            - generic [ref=f7e176]:
+              - generic [ref=f7e177]:
+                - paragraph [ref=f7e178]: Price
+                - paragraph [ref=f7e179]: From EGP 300
+              - generic [ref=f7e180]: 57 tickets available
+        - link "Alexandria Book Fair · معرض الإسكندرية للكتاب" [ref=f7e182] [cursor=pointer]:
+          - /url: /events/cmwzqewgk00177238pfb94bm8
+          - generic [ref=f7e183]:
+            - generic [ref=f7e186]:
+              - generic [ref=f7e187]: Exhibition
+              - generic [ref=f7e189]:
+                - generic [ref=f7e190]: "13"
+                - generic [ref=f7e191]: Dec
+            - generic [ref=f7e192]:
+              - generic [ref=f7e193]:
+                - generic [ref=f7e194]: Sun 13 Dec
+                - generic [ref=f7e195]: 11:00
+              - heading "Alexandria Book Fair · معرض الإسكندرية للكتاب" [level=3] [ref=f7e196]
+              - paragraph [ref=f7e197]:
+                - generic [ref=f7e201]: Alexandria Library Plaza, Corniche · ساحة مكتبة الإسكندرية، الكورنيش
+            - generic [ref=f7e202]:
+              - generic [ref=f7e203]:
+                - paragraph [ref=f7e204]: Price
+                - paragraph [ref=f7e205]: From EGP 100
+              - generic [ref=f7e206]: Last 2 tickets
+        - link "Startup Summit Cairo · قمة الشركات الناشئة" [ref=f7e210] [cursor=pointer]:
+          - /url: /events/cmwzqeweu000g72388vy1m8yh
+          - generic [ref=f7e211]:
+            - generic [ref=f7e214]:
+              - generic [ref=f7e215]: Conference
+              - generic [ref=f7e217]:
+                - generic [ref=f7e218]: "18"
+                - generic [ref=f7e219]: Dec
+            - generic [ref=f7e220]:
+              - generic [ref=f7e221]:
+                - generic [ref=f7e222]: Fri 18 Dec
+                - generic [ref=f7e223]: 09:00
+              - heading "Startup Summit Cairo · قمة الشركات الناشئة" [level=3] [ref=f7e224]
+              - paragraph [ref=f7e225]:
+                - generic [ref=f7e229]: Cairo Convention Centre, Nasr City · مركز القاهرة للمؤتمرات، مدينة نصر
+            - generic [ref=f7e230]:
+              - generic [ref=f7e231]:
+                - paragraph [ref=f7e232]: Price
+                - paragraph [ref=f7e233]: From EGP 0
+              - generic [ref=f7e234]: 592 tickets available
+        - link "Al Ahly vs Zamalek — Derby Night · ليلة الديربي" [ref=f7e236] [cursor=pointer]:
+          - /url: /events/cmwzqewff000p7238lq4adcqr
+          - generic [ref=f7e237]:
+            - generic [ref=f7e240]:
+              - generic [ref=f7e241]: Sports
+              - generic [ref=f7e243]:
+                - generic [ref=f7e244]: "28"
+                - generic [ref=f7e245]: Dec
+            - generic [ref=f7e246]:
+              - generic [ref=f7e247]:
+                - generic [ref=f7e248]: Mon 28 Dec
+                - generic [ref=f7e249]: 19:00
+              - heading "Al Ahly vs Zamalek — Derby Night · ليلة الديربي" [level=3] [ref=f7e250]
+              - paragraph [ref=f7e251]:
+                - generic [ref=f7e255]: Cairo International Stadium, Nasr City · استاد القاهرة الدولي
+            - generic [ref=f7e256]:
+              - generic [ref=f7e257]:
+                - paragraph [ref=f7e258]: Price
+                - paragraph [ref=f7e259]: From EGP 350
+              - generic [ref=f7e260]: 3994 tickets available
+        - link "Nile Rooftop Sessions · جلسات سطح النيل" [ref=f7e262] [cursor=pointer]:
+          - /url: /events/cmwzqewgs001b7238h3f73cj7
+          - generic [ref=f7e263]:
+            - generic [ref=f7e266]:
+              - generic [ref=f7e267]: Concert
+              - generic [ref=f7e269]:
+                - generic [ref=f7e270]: "02"
+                - generic [ref=f7e271]: Jan
+            - generic [ref=f7e272]:
+              - generic [ref=f7e273]:
+                - generic [ref=f7e274]: Sat 2 Jan
+                - generic [ref=f7e275]: 20:00
+              - heading "Nile Rooftop Sessions · جلسات سطح النيل" [level=3] [ref=f7e276]
+              - paragraph [ref=f7e277]:
+                - generic [ref=f7e281]: Zamalek Rooftop, Cairo · سطح الزمالك، القاهرة
+            - generic [ref=f7e282]:
+              - generic [ref=f7e283]:
+                - paragraph [ref=f7e284]: Price
+                - paragraph [ref=f7e285]: From EGP 500
+              - generic [ref=f7e286]: 120 tickets available
+    - generic [ref=f7e65]:
+      - heading "Booking takes a minute" [level=2] [ref=f7e66]
+      - paragraph [ref=f7e67]: No queues at the door, no paper at home. Three steps from browsing to the gate.
+      - list [ref=f7e68]:
+        - listitem [ref=f7e69]:
+          - generic [ref=f7e70]: "1"
+          - heading "Find your night" [level=3] [ref=f7e71]
+          - paragraph [ref=f7e72]: Filter by city, date or price. Every listing shows what is actually left.
+        - listitem [ref=f7e73]:
+          - generic [ref=f7e74]: "2"
+          - heading "Book and pay" [level=3] [ref=f7e75]
+          - paragraph [ref=f7e76]: Tickets are held for ten minutes while you pay through the simulated card gateway.
+        - listitem [ref=f7e77]:
+          - generic [ref=f7e78]: "3"
+          - heading "Show the QR" [level=3] [ref=f7e79]
+          - paragraph [ref=f7e80]: Your ticket and PDF arrive together. Gate staff scan the code once.
+    - generic [ref=f7e82]:
+      - generic [ref=f7e83]:
+        - heading "Run the gate, not the spreadsheet." [level=2] [ref=f7e84]
+        - paragraph [ref=f7e85]: Create events, watch sales live, assign gate staff and export the attendee list when the night is over.
+      - link [ref=f7e87] [cursor=pointer]:
+        - /url: /register?role=ORGANIZER
+        - button "Open an organizer account" [ref=f7e88]
+  - contentinfo [ref=f7e89]:
+    - generic [ref=f7e90]:
+      - generic [ref=f7e91]:
+        - link "EMS home" [ref=f7e92] [cursor=pointer]:
+          - /url: /
+          - generic [ref=f7e100]: EMS
+        - paragraph [ref=f7e101]: The box office for Cairo, Alexandria and the region.
+        - paragraph [ref=f7e102]: A demonstration build. Payments are simulated.
+      - generic [ref=f7e103]:
+        - heading "Explore" [level=2] [ref=f7e104]
+        - list [ref=f7e105]:
+          - listitem [ref=f7e106]:
+            - link "Browse events" [ref=f7e107] [cursor=pointer]:
+              - /url: /events
+          - listitem [ref=f7e108]:
+            - link "How it works" [ref=f7e109] [cursor=pointer]:
+              - /url: /#how
+          - listitem [ref=f7e110]:
+            - link "My tickets" [ref=f7e111] [cursor=pointer]:
+              - /url: /tickets
+      - generic [ref=f7e112]:
+        - heading "Organizers" [level=2] [ref=f7e113]
+        - list [ref=f7e114]:
+          - listitem [ref=f7e115]:
+            - link "Open an organizer account" [ref=f7e116] [cursor=pointer]:
+              - /url: /register?role=ORGANIZER
+          - listitem [ref=f7e117]:
+            - link "Organizer" [ref=f7e118] [cursor=pointer]:
+              - /url: /login
+          - listitem [ref=f7e119]:
+            - link "Contact" [ref=f7e120] [cursor=pointer]:
+              - /url: mailto:hello@ems.local
+    - generic [ref=f7e122]:
+      - paragraph [ref=f7e123]: © 2026 EMS. All rights reserved.
+      - paragraph [ref=f7e124]: A demonstration build. Payments are simulated.

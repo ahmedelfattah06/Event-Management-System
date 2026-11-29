@@ -1,0 +1,38 @@
+# Optional PostgreSQL for EMS. The app runs on SQLite by default; use this when you want
+# to exercise the PostgreSQL-compatible path.
+#
+#   docker compose up -d db
+#   DATABASE_URL="postgresql://ems:ems@localhost:5432/ems?schema=public"
+#
+# Then switch the Prisma provider to "postgresql" and create a fresh migration.
+services:
+  db:
+    image: postgres:16-alpine
+    container_name: ems-db
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ems
+      POSTGRES_PASSWORD: ems
+      POSTGRES_DB: ems
+    ports:
+      - "5432:5432"
+    volumes:
+      - ems-pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ems -d ems"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  adminer:
+    image: adminer:4
+    container_name: ems-adminer
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    ports:
+      - "8080:8080"
+
+volumes:
+  ems-pgdata:

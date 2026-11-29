@@ -1,0 +1,106 @@
+- generic [ref=f27e7]:
+  - complementary [ref=f27e8]:
+    - link "EMS home" [ref=f27e9] [cursor=pointer]:
+      - /url: /organizer
+      - generic [ref=f27e17]: EMS
+    - paragraph [ref=f27e18]: المنظّم
+    - navigation "المنظّم" [ref=f27e19]:
+      - link "نظرة عامة" [ref=f27e20] [cursor=pointer]:
+        - /url: /organizer
+      - link "فعالياتي" [ref=f27e26] [cursor=pointer]:
+        - /url: /organizer/events
+      - link "الماسح" [ref=f27e29] [cursor=pointer]:
+        - /url: /scanner
+    - generic [ref=f27e35]:
+      - generic [ref=f27e36]:
+        - generic [ref=f27e37]: "N"
+        - generic [ref=f27e38]:
+          - paragraph [ref=f27e39]: Nour El-Sayed
+          - paragraph [ref=f27e40]: organizer@ems.com
+      - generic [ref=f27e41]:
+        - button "اللغة" [ref=f27e42] [cursor=pointer]:
+          - generic [ref=f27e47]: EN
+        - button "المظهر" [ref=f27e48] [cursor=pointer]
+      - link "العودة للموقع" [ref=f27e55] [cursor=pointer]:
+        - /url: /
+  - main [ref=f27e59]:
+    - generic [ref=f27e60]:
+      - generic [ref=f27e61]:
+        - generic [ref=f27e62]:
+          - heading "سعداء برؤيتك، Nour." [level=1] [ref=f27e63]
+          - paragraph [ref=f27e64]: المبيعات والبوابات وما هو قادم.
+        - link [ref=f27e66] [cursor=pointer]:
+          - /url: /organizer/events/new
+          - button "إنشاء فعالية" [ref=f27e67]
+      - generic [ref=f27e70]:
+        - generic [ref=f27e71]:
+          - paragraph [ref=f27e73]: الإيرادات
+          - paragraph [ref=f27e78]: ‏٤٥٬٢٤٠ ج.م.‏
+          - paragraph [ref=f27e79]: ٢٢ المبيعات
+        - generic [ref=f27e80]:
+          - paragraph [ref=f27e82]: التذاكر المباعة
+          - paragraph [ref=f27e86]: ٧٤
+          - paragraph [ref=f27e87]: ١٢٬٠٦٠ السعة
+        - generic [ref=f27e88]:
+          - paragraph [ref=f27e90]: نسبة الإشغال
+          - paragraph [ref=f27e95]: 1%
+          - paragraph [ref=f27e96]: ٣ الحضور
+        - generic [ref=f27e97]:
+          - paragraph [ref=f27e99]: الفعاليات
+          - paragraph [ref=f27e103]: ٨
+          - paragraph [ref=f27e104]: 8 منشورة · 0 مسودات
+      - generic [ref=f27e105]:
+        - generic [ref=f27e106]:
+          - generic [ref=f27e107]:
+            - heading "الفعاليات القادمة" [level=2] [ref=f27e108]
+            - link "فعالياتي" [ref=f27e109] [cursor=pointer]:
+              - /url: /organizer/events
+          - list [ref=f27e110]:
+            - listitem [ref=f27e111]:
+              - link "Cairo Jazz Festival · مهرجان القاهرة للجاز الأحد، ٢٩ نوفمبر، ٠٦:٥٠ ص · Cairo Opera House, Zamalek · دار الأوبرا المصرية، الزمالك 8/900" [ref=f27e112] [cursor=pointer]:
+                - /url: /organizer/events/cmx14hxqk000b72owld6hx4b8/dashboard
+                - generic [ref=f27e114]:
+                  - paragraph [ref=f27e115]: Cairo Jazz Festival · مهرجان القاهرة للجاز
+                  - paragraph [ref=f27e116]: الأحد، ٢٩ نوفمبر، ٠٦:٥٠ ص · Cairo Opera House, Zamalek · دار الأوبرا المصرية، الزمالك
+                  - generic [ref=f27e117]: 8/900
+            - listitem [ref=f27e123]:
+              - link "Ramadan Nights Exhibition · ليالي رمضان السبت، ٥ ديسمبر، ٠٧:٠٠ م · Old Zagazig Cultural Quarter · حي الزقازيق القديم 4/800" [ref=f27e124] [cursor=pointer]:
+                - /url: /organizer/events/cmx14hxrz000u72owflt6vssq/dashboard
+                - generic [ref=f27e126]:
+                  - paragraph [ref=f27e127]: Ramadan Nights Exhibition · ليالي رمضان
+                  - paragraph [ref=f27e128]: السبت، ٥ ديسمبر، ٠٧:٠٠ م · Old Zagazig Cultural Quarter · حي الزقازيق القديم
+                  - generic [ref=f27e129]: 4/800
+            - listitem [ref=f27e135]:
+              - link "Arabic Calligraphy Workshop · ورشة الخط العربي الاثنين، ٧ ديسمبر، ١٠:٠٠ ص · Bibliotheca Alexandrina, Alexandria · مكتبة الإسكندرية 3/60" [ref=f27e136] [cursor=pointer]:
+                - /url: /organizer/events/cmx14hxr9000l72owaj4p0mnc/dashboard
+                - generic [ref=f27e138]:
+                  - paragraph [ref=f27e139]: Arabic Calligraphy Workshop · ورشة الخط العربي
+                  - paragraph [ref=f27e140]: الاثنين، ٧ ديسمبر، ١٠:٠٠ ص · Bibliotheca Alexandrina, Alexandria · مكتبة الإسكندرية
+                  - generic [ref=f27e141]: 3/60
+            - listitem [ref=f27e147]:
+              - link "Alexandria Book Fair · معرض الإسكندرية للكتاب الاثنين، ١٤ ديسمبر، ١١:٠٠ ص · Alexandria Library Plaza, Corniche · ساحة مكتبة الإسكندرية، الكورنيش 28/500" [ref=f27e148] [cursor=pointer]:
+                - /url: /organizer/events/cmx14hxsk001772owc28syz81/dashboard
+                - generic [ref=f27e150]:
+                  - paragraph [ref=f27e151]: Alexandria Book Fair · معرض الإسكندرية للكتاب
+                  - paragraph [ref=f27e152]: الاثنين، ١٤ ديسمبر، ١١:٠٠ ص · Alexandria Library Plaza, Corniche · ساحة مكتبة الإسكندرية، الكورنيش
+                  - generic [ref=f27e153]: 28/500
+            - listitem [ref=f27e159]:
+              - link "Startup Summit Cairo · قمة الشركات الناشئة السبت، ١٩ ديسمبر، ٠٩:٠٠ ص · Cairo Convention Centre, Nasr City · مركز القاهرة للمؤتمرات، مدينة نصر 8/600" [ref=f27e160] [cursor=pointer]:
+                - /url: /organizer/events/cmx14hxqw000g72ow34s3ymkm/dashboard
+                - generic [ref=f27e162]:
+                  - paragraph [ref=f27e163]: Startup Summit Cairo · قمة الشركات الناشئة
+                  - paragraph [ref=f27e164]: السبت، ١٩ ديسمبر، ٠٩:٠٠ ص · Cairo Convention Centre, Nasr City · مركز القاهرة للمؤتمرات، مدينة نصر
+                  - generic [ref=f27e165]: 8/600
+        - complementary [ref=f27e171]:
+          - generic [ref=f27e172]:
+            - heading "تقدم البوابة" [level=2] [ref=f27e173]
+            - paragraph [ref=f27e174]:
+              - text: ٣
+              - generic [ref=f27e175]: / ٧٤
+            - link "ماسح البوابة" [ref=f27e178] [cursor=pointer]:
+              - /url: /scanner
+          - generic [ref=f27e184]:
+            - paragraph [ref=f27e185]: الحجوزات المؤكدة
+            - paragraph [ref=f27e186]: ٢٥
+            - link "فعالياتي" [ref=f27e187] [cursor=pointer]:
+              - /url: /organizer/events

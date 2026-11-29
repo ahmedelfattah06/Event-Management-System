@@ -1,0 +1,114 @@
+- generic [ref=f11e3]:
+  - banner [ref=f11e4]:
+    - generic [ref=f11e5]:
+      - generic [ref=f11e6]:
+        - link "EMS home" [ref=f11e7] [cursor=pointer]:
+          - /url: /
+          - generic [ref=f11e15]: EMS
+        - navigation "Main" [ref=f11e16]:
+          - link "Browse events" [ref=f11e17] [cursor=pointer]:
+            - /url: /events
+          - link "How it works" [ref=f11e18] [cursor=pointer]:
+            - /url: /#how
+          - link "For organizers" [ref=f11e19] [cursor=pointer]:
+            - /url: /register?role=ORGANIZER
+      - generic [ref=f11e20]:
+        - generic [ref=f11e21]:
+          - button "Language" [ref=f11e22] [cursor=pointer]:
+            - generic [ref=f11e27]: AR
+          - button "Theme" [ref=f11e28] [cursor=pointer]
+        - generic [ref=f11e31]:
+          - link "Sign in" [ref=f11e32] [cursor=pointer]:
+            - /url: /login
+          - link [ref=f11e33] [cursor=pointer]:
+            - /url: /register
+            - button "Create account" [ref=f11e34]
+  - main [ref=f11e35]:
+    - generic [ref=f11e38]:
+      - heading "The whole city, one ticket away." [level=1] [ref=f11e39]
+      - paragraph [ref=f11e40]: Concerts, conferences, derbies and quiet workshops. Find what's on, book in a minute, and keep every ticket in one place.
+      - generic [ref=f11e42]:
+        - textbox "Search" [ref=f11e44]:
+          - /placeholder: Search events, venues or cities
+        - combobox "Category" [ref=f11e45]:
+          - option "All categories" [selected]
+          - option "Conference"
+          - option "Workshop"
+          - option "Concert"
+          - option "Sports"
+          - option "Exhibition"
+        - textbox "Date" [ref=f11e47]
+        - button "Search events" [ref=f11e48] [cursor=pointer]
+      - generic [ref=f11e49]:
+        - link "Conference" [ref=f11e50] [cursor=pointer]:
+          - /url: /events?category=conference
+        - link "Workshop" [ref=f11e51] [cursor=pointer]:
+          - /url: /events?category=workshop
+        - link "Concert" [ref=f11e52] [cursor=pointer]:
+          - /url: /events?category=concert
+        - link "Sports" [ref=f11e53] [cursor=pointer]:
+          - /url: /events?category=sports
+        - link "Exhibition" [ref=f11e54] [cursor=pointer]:
+          - /url: /events?category=exhibition
+    - generic [ref=f11e58]:
+      - heading "Happening soon" [level=2] [ref=f11e60]
+      - link "See all events" [ref=f11e61] [cursor=pointer]:
+        - /url: /events
+    - generic [ref=f11e78]:
+      - heading "Booking takes a minute" [level=2] [ref=f11e79]
+      - paragraph [ref=f11e80]: No queues at the door, no paper at home. Three steps from browsing to the gate.
+      - list [ref=f11e81]:
+        - listitem [ref=f11e82]:
+          - generic [ref=f11e83]: "1"
+          - heading "Find your night" [level=3] [ref=f11e84]
+          - paragraph [ref=f11e85]: Filter by city, date or price. Every listing shows what is actually left.
+        - listitem [ref=f11e86]:
+          - generic [ref=f11e87]: "2"
+          - heading "Book and pay" [level=3] [ref=f11e88]
+          - paragraph [ref=f11e89]: Tickets are held for ten minutes while you pay through the simulated card gateway.
+        - listitem [ref=f11e90]:
+          - generic [ref=f11e91]: "3"
+          - heading "Show the QR" [level=3] [ref=f11e92]
+          - paragraph [ref=f11e93]: Your ticket and PDF arrive together. Gate staff scan the code once.
+    - generic [ref=f11e95]:
+      - generic [ref=f11e96]:
+        - heading "Run the gate, not the spreadsheet." [level=2] [ref=f11e97]
+        - paragraph [ref=f11e98]: Create events, watch sales live, assign gate staff and export the attendee list when the night is over.
+      - link [ref=f11e100] [cursor=pointer]:
+        - /url: /register?role=ORGANIZER
+        - button "Open an organizer account" [ref=f11e101]
+  - contentinfo [ref=f11e102]:
+    - generic [ref=f11e103]:
+      - generic [ref=f11e104]:
+        - link "EMS home" [ref=f11e105] [cursor=pointer]:
+          - /url: /
+          - generic [ref=f11e113]: EMS
+        - paragraph [ref=f11e114]: The box office for Cairo, Alexandria and the region.
+        - paragraph [ref=f11e115]: A demonstration build. Payments are simulated.
+      - generic [ref=f11e116]:
+        - heading "Explore" [level=2] [ref=f11e117]
+        - list [ref=f11e118]:
+          - listitem [ref=f11e119]:
+            - link "Browse events" [ref=f11e120] [cursor=pointer]:
+              - /url: /events
+          - listitem [ref=f11e121]:
+            - link "How it works" [ref=f11e122] [cursor=pointer]:
+              - /url: /#how
+          - listitem [ref=f11e123]:
+            - link "My tickets" [ref=f11e124] [cursor=pointer]:
+              - /url: /tickets
+      - generic [ref=f11e125]:
+        - heading "Organizers" [level=2] [ref=f11e126]
+        - list [ref=f11e127]:
+          - listitem [ref=f11e128]:
+            - link "Open an organizer account" [ref=f11e129] [cursor=pointer]:
+              - /url: /register?role=ORGANIZER
+          - listitem [ref=f11e130]:
+            - link "Organizer" [ref=f11e131] [cursor=pointer]:
+              - /url: /login
+          - listitem [ref=f11e132]:
+            - link "Contact" [ref=f11e133] [cursor=pointer]:
+              - /url: mailto:hello@ems.local
+    - generic [ref=f11e135]:
+      - paragraph [ref=f11e136]: © 2026 EMS. All rights reserved.
+      - paragraph [ref=f11e137]: A demonstration build. Payments are simulated.

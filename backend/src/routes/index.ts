@@ -30,10 +30,14 @@ publicEvents.get('/:id', events.detail);
 router.use('/events', publicEvents);
 
 // ---- organizer events, ticket types, staff, dashboard ----
+const organizerRouter = Router();
+organizerRouter.use(authenticate, requireRole('ORGANIZER', 'ADMIN'));
+organizerRouter.get('/events', events.organizerEvents);
+organizerRouter.get('/overview', events.organizerOverview);
+router.use('/organizer', organizerRouter);
+
 const eventRouter = Router();
 eventRouter.use(authenticate);
-eventRouter.get('/organizer/events', requireRole('ORGANIZER', 'ADMIN'), events.organizerEvents);
-eventRouter.get('/organizer/overview', requireRole('ORGANIZER', 'ADMIN'), events.organizerOverview);
 eventRouter.post('/', requireRole('ORGANIZER', 'ADMIN'), events.create);
 eventRouter.get('/:id/manage', requireRole('ORGANIZER', 'ADMIN'), events.managedDetail);
 eventRouter.patch('/:id', requireRole('ORGANIZER', 'ADMIN'), events.update);

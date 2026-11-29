@@ -147,7 +147,7 @@ const eventsData: SeedEvent[] = [
     refundable: false,
     refundDeadlineHours: 0,
     status: 'PUBLISHED',
-    organizer: 1,
+    organizer: 0,
     cover: covers[3],
     types: [
       { name: 'Tribune · المدرج', price: 350, quantity: 3000, sold: 0 },
@@ -186,7 +186,7 @@ const eventsData: SeedEvent[] = [
     refundable: true,
     refundDeadlineHours: 72,
     status: 'PUBLISHED',
-    organizer: 1,
+    organizer: 0,
     cover: covers[5],
     types: [
       { name: 'Lawn · الساحة', price: 200, quantity: 2000, sold: 0 },
@@ -206,7 +206,7 @@ const eventsData: SeedEvent[] = [
     refundable: true,
     refundDeadlineHours: 24,
     status: 'PUBLISHED',
-    organizer: 1,
+    organizer: 0,
     cover: covers[6],
     types: [
       { name: 'Day pass · تصريح يوم', price: 150, quantity: 800, sold: 0 },

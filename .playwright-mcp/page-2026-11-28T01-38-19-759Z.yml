@@ -1,0 +1,176 @@
+- generic [active] [ref=f9e1]:
+  - generic [ref=f9e3]:
+    - complementary [ref=f9e4]:
+      - link "EMS home" [ref=f9e5] [cursor=pointer]:
+        - /url: /organizer
+        - generic [ref=f9e13]: EMS
+      - paragraph [ref=f9e14]: Organizer
+      - navigation "Organizer" [ref=f9e15]:
+        - link "Overview" [ref=f9e16] [cursor=pointer]:
+          - /url: /organizer
+        - link "My events" [ref=f9e22] [cursor=pointer]:
+          - /url: /organizer/events
+        - link "Scanner" [ref=f9e25] [cursor=pointer]:
+          - /url: /scanner
+      - generic [ref=f9e31]:
+        - generic [ref=f9e32]:
+          - generic [ref=f9e33]: "N"
+          - generic [ref=f9e34]:
+            - paragraph [ref=f9e35]: Nour El-Sayed
+            - paragraph [ref=f9e36]: organizer@ems.com
+        - generic [ref=f9e37]:
+          - button "Language" [ref=f9e38] [cursor=pointer]:
+            - generic [ref=f9e43]: AR
+          - button "Theme" [ref=f9e44] [cursor=pointer]
+        - link "Back to site" [ref=f9e47] [cursor=pointer]:
+          - /url: /
+    - main [ref=f9e51]:
+      - generic [ref=f9e56]:
+        - generic [ref=f9e57]:
+          - generic [ref=f9e58]:
+            - link "Back to my events" [ref=f9e59] [cursor=pointer]:
+              - /url: /organizer/events
+            - heading "Alexandria Book Fair · معرض الإسكندرية للكتاب" [level=1] [ref=f9e62]
+            - paragraph [ref=f9e63]: Sun 13 Dec, 11:00 · Alexandria Library Plaza, Corniche · ساحة مكتبة الإسكندرية، الكورنيش
+          - generic [ref=f9e64]:
+            - generic [ref=f9e65]: Live · updates every 10 seconds
+            - button "Refresh" [ref=f9e69] [cursor=pointer]
+            - link [ref=f9e75] [cursor=pointer]:
+              - /url: /organizer/events/cmwzqewgk00177238pfb94bm8/attendees
+              - button "Attendees" [ref=f9e76]
+            - button "Export CSV" [ref=f9e82] [cursor=pointer]
+            - link [ref=f9e86] [cursor=pointer]:
+              - /url: /organizer/events/cmwzqewgk00177238pfb94bm8
+              - button "Edit" [ref=f9e87]
+        - generic [ref=f9e88]:
+          - generic [ref=f9e89]: Published
+          - generic [ref=f9e90]: Alexandria Library Plaza, Corniche · ساحة مكتبة الإسكندرية، الكورنيش
+          - generic [ref=f9e94]: Sun 13 Dec, 11:00
+          - generic [ref=f9e97]: Live · 3:38:17 AM
+        - generic [ref=f9e98]:
+          - generic [ref=f9e99]:
+            - paragraph [ref=f9e100]: Tickets sold
+            - paragraph [ref=f9e103]: "28"
+            - paragraph [ref=f9e104]: 5 confirmed bookings
+          - generic [ref=f9e105]:
+            - paragraph [ref=f9e106]: Revenue
+            - paragraph [ref=f9e107]: EGP 5,300
+            - paragraph [ref=f9e108]: Total paid
+          - generic [ref=f9e109]:
+            - paragraph [ref=f9e110]: Occupancy
+            - paragraph [ref=f9e114]: 6%
+          - generic [ref=f9e117]:
+            - paragraph [ref=f9e118]: Checked in
+            - paragraph [ref=f9e119]:
+              - text: "0"
+              - generic [ref=f9e120]: / 28
+        - generic [ref=f9e122]:
+          - generic [ref=f9e123]:
+            - generic [ref=f9e124]:
+              - heading "Sales, last 14 days" [level=2] [ref=f9e125]
+              - generic [ref=f9e126]: Revenue
+            - img [ref=f9e130]:
+              - generic [ref=f9e134]:
+                - generic [ref=f9e135]: "15"
+                - generic [ref=f9e137]: "16"
+                - generic [ref=f9e139]: "17"
+                - generic [ref=f9e141]: "18"
+                - generic [ref=f9e143]: "19"
+                - generic [ref=f9e145]: "20"
+                - generic [ref=f9e147]: "21"
+                - generic [ref=f9e149]: "22"
+                - generic [ref=f9e151]: "23"
+                - generic [ref=f9e153]: "24"
+                - generic [ref=f9e155]: "25"
+                - generic [ref=f9e157]: "26"
+                - generic [ref=f9e159]: "27"
+                - generic [ref=f9e161]: "28"
+              - generic [ref=f9e164]:
+                - generic [ref=f9e165]: "0"
+                - generic [ref=f9e167]: "550"
+                - generic [ref=f9e169]: "1100"
+                - generic [ref=f9e171]: "1650"
+                - generic [ref=f9e173]: "2200"
+          - generic [ref=f9e181]:
+            - heading "Gate progress" [level=2] [ref=f9e182]
+            - paragraph [ref=f9e183]: 0 of 28 admitted
+            - paragraph [ref=f9e185]: 0%
+            - paragraph [ref=f9e187]: No check-ins yet.
+            - link "Gate scanner" [ref=f9e188] [cursor=pointer]:
+              - /url: /scanner
+        - generic [ref=f9e189]:
+          - generic [ref=f9e190]:
+            - generic [ref=f9e191]:
+              - heading "By ticket type" [level=2] [ref=f9e192]
+              - generic [ref=f9e193]: Sales
+            - img [ref=f9e197]:
+              - generic [ref=f9e201]:
+                - generic [ref=f9e202]: "0"
+                - generic [ref=f9e204]: "5"
+                - generic [ref=f9e206]: "10"
+                - generic [ref=f9e208]: "15"
+                - generic [ref=f9e210]: "20"
+              - generic [ref=f9e213]:
+                - generic [ref=f9e214]: Day pass ·تصريح يوم
+                - generic [ref=f9e216]: Week pass ·تصريح أسبوع
+            - list [ref=f9e225]:
+              - listitem [ref=f9e226]:
+                - generic [ref=f9e227]: Day pass · تصريح يوم
+                - generic [ref=f9e228]: 18 / 20 · EGP 1,800
+              - listitem [ref=f9e229]:
+                - generic [ref=f9e230]: Week pass · تصريح أسبوع
+                - generic [ref=f9e231]: 10 / 10 · EGP 3,500
+          - generic [ref=f9e232]:
+            - heading "Latest check-ins" [level=2] [ref=f9e233]
+            - paragraph [ref=f9e234]: No check-ins yet.
+        - generic [ref=f9e235]:
+          - generic [ref=f9e236]:
+            - heading "Recent bookings" [level=2] [ref=f9e237]
+            - link "View attendees" [ref=f9e238] [cursor=pointer]:
+              - /url: /organizer/events/cmwzqewgk00177238pfb94bm8/attendees
+          - table [ref=f9e240]:
+            - rowgroup [ref=f9e241]:
+              - row [ref=f9e242]:
+                - columnheader "Holder" [ref=f9e243]
+                - columnheader "Email" [ref=f9e244]
+                - columnheader "Ticket" [ref=f9e245]
+                - columnheader "Total" [ref=f9e246]
+                - columnheader "Status" [ref=f9e247]
+                - columnheader "Date" [ref=f9e248]
+            - rowgroup [ref=f9e249]:
+              - row [ref=f9e250]:
+                - cell "Salma Adel" [ref=f9e251]
+                - cell "attendee3@ems.com" [ref=f9e252]
+                - cell "6" [ref=f9e253]
+                - cell "EGP 600" [ref=f9e254]
+                - cell "Confirmed" [ref=f9e255]
+                - cell "Fri 27 Nov, 01:28" [ref=f9e257]
+              - row [ref=f9e258]:
+                - cell "Layla Nabil" [ref=f9e259]
+                - cell "attendee5@ems.com" [ref=f9e260]
+                - cell "4" [ref=f9e261]
+                - cell "EGP 1,400" [ref=f9e262]
+                - cell "Confirmed" [ref=f9e263]
+                - cell "Thu 26 Nov, 01:28" [ref=f9e265]
+              - row [ref=f9e266]:
+                - cell "Omar Khaled" [ref=f9e267]
+                - cell "attendee2@ems.com" [ref=f9e268]
+                - cell "6" [ref=f9e269]
+                - cell "EGP 600" [ref=f9e270]
+                - cell "Confirmed" [ref=f9e271]
+                - cell "Wed 25 Nov, 01:28" [ref=f9e273]
+              - row [ref=f9e274]:
+                - cell "Yousef Ibrahim" [ref=f9e275]
+                - cell "attendee4@ems.com" [ref=f9e276]
+                - cell "6" [ref=f9e277]
+                - cell "EGP 2,100" [ref=f9e278]
+                - cell "Confirmed" [ref=f9e279]
+                - cell "Tue 24 Nov, 01:28" [ref=f9e281]
+              - row [ref=f9e282]:
+                - cell "Amira Hassan" [ref=f9e283]
+                - cell "attendee1@ems.com" [ref=f9e284]
+                - cell "6" [ref=f9e285]
+                - cell "EGP 600" [ref=f9e286]
+                - cell "Confirmed" [ref=f9e287]
+                - cell "Mon 23 Nov, 01:28" [ref=f9e289]
+  - generic [aria-hidden] [ref=f9e290]: Day pass · تصريح يوم

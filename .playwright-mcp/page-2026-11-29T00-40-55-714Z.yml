@@ -1,0 +1,120 @@
+- generic [ref=f19e3]:
+  - complementary [ref=f19e4]:
+    - link "EMS home" [ref=f19e5] [cursor=pointer]:
+      - /url: /admin
+      - generic [ref=f19e13]: EMS
+    - paragraph [ref=f19e14]: الإدارة
+    - navigation "الإدارة" [ref=f19e15]:
+      - link "نظرة عامة" [ref=f19e16] [cursor=pointer]:
+        - /url: /admin
+      - link "المستخدمون" [ref=f19e22] [cursor=pointer]:
+        - /url: /admin/users
+      - link "الموافقات" [ref=f19e28] [cursor=pointer]:
+        - /url: /admin/approvals
+      - link "الفعاليات" [ref=f19e32] [cursor=pointer]:
+        - /url: /admin/events
+      - link "الماسح" [ref=f19e35] [cursor=pointer]:
+        - /url: /scanner
+    - generic [ref=f19e41]:
+      - generic [ref=f19e42]:
+        - generic [ref=f19e43]: D
+        - generic [ref=f19e44]:
+          - paragraph [ref=f19e45]: Dina Fahmy
+          - paragraph [ref=f19e46]: admin@ems.com
+      - generic [ref=f19e47]:
+        - button "اللغة" [ref=f19e48] [cursor=pointer]:
+          - generic [ref=f19e53]: EN
+        - button "المظهر" [ref=f19e54] [cursor=pointer]
+      - link "العودة للموقع" [ref=f19e61] [cursor=pointer]:
+        - /url: /
+  - main [ref=f19e65]:
+    - generic [ref=f19e66]:
+      - generic [ref=f19e67]:
+        - generic [ref=f19e68]:
+          - heading "الإدارة" [level=1] [ref=f19e69]
+          - paragraph [ref=f19e70]: الحسابات والموافقات والإشراف.
+        - link [ref=f19e72] [cursor=pointer]:
+          - /url: /admin/approvals
+          - button "مراجعة طلبات الاعتماد" [ref=f19e73]
+      - generic [ref=f19e85]:
+        - generic [ref=f19e86]:
+          - paragraph [ref=f19e88]: المستخدمون
+          - paragraph [ref=f19e95]: ١٠
+          - paragraph [ref=f19e96]: تاريخ التسجيل
+        - generic [ref=f19e97]:
+          - paragraph [ref=f19e99]: الفعاليات
+          - paragraph [ref=f19e103]: ٩
+          - paragraph [ref=f19e104]: إدارة الفعاليات
+        - generic [ref=f19e105]:
+          - paragraph [ref=f19e107]: الإيرادات
+          - paragraph [ref=f19e112]: ‏٤٥٬٤٤٠ ج.م.‏
+          - paragraph [ref=f19e113]: الحجوزات المؤكدة
+        - generic [ref=f19e114]:
+          - paragraph [ref=f19e116]: التذاكر المباعة
+          - paragraph [ref=f19e120]: ٧٥
+          - paragraph [ref=f19e121]: ٢٦ الحجوزات المؤكدة
+        - generic [ref=f19e122]:
+          - paragraph [ref=f19e124]: منظّمون بانتظار
+          - paragraph [ref=f19e129]: ٠
+          - paragraph [ref=f19e130]: حسابات المنظّمين
+        - generic [ref=f19e131]:
+          - paragraph [ref=f19e133]: فعاليات بانتظار
+          - paragraph [ref=f19e137]: ٠
+          - paragraph [ref=f19e138]: فعاليات بانتظار الموافقة
+        - generic [ref=f19e139]:
+          - paragraph [ref=f19e141]: الحجوزات المؤكدة
+          - paragraph [ref=f19e146]: ٢٦
+          - paragraph [ref=f19e147]: مؤكد
+        - generic [ref=f19e148]:
+          - paragraph [ref=f19e149]: إجراءات سريعة
+          - generic [ref=f19e150]:
+            - link "مراجعة طلبات الاعتماد" [ref=f19e151] [cursor=pointer]:
+              - /url: /admin/approvals
+            - link "إدارة المستخدمين" [ref=f19e152] [cursor=pointer]:
+              - /url: /admin/users
+            - link "إدارة الفعاليات" [ref=f19e153] [cursor=pointer]:
+              - /url: /admin/events
+      - generic [ref=f19e154]:
+        - generic [ref=f19e155]:
+          - heading "الحسابات حسب الدور" [level=2] [ref=f19e156]
+          - list [ref=f19e157]:
+            - listitem [ref=f19e158]:
+              - generic [ref=f19e159]:
+                - generic [ref=f19e160]: حاضر
+                - generic [ref=f19e161]: ٥ · 50%
+            - listitem [ref=f19e164]:
+              - generic [ref=f19e165]:
+                - generic [ref=f19e166]: منظّم
+                - generic [ref=f19e167]: ٢ · 20%
+            - listitem [ref=f19e170]:
+              - generic [ref=f19e171]:
+                - generic [ref=f19e172]: موظف بوابة
+                - generic [ref=f19e173]: ٢ · 20%
+            - listitem [ref=f19e176]:
+              - generic [ref=f19e177]:
+                - generic [ref=f19e178]: مشرف
+                - generic [ref=f19e179]: ١ · 10%
+        - generic [ref=f19e182]:
+          - heading "الفعاليات حسب الحالة" [level=2] [ref=f19e183]
+          - list [ref=f19e184]:
+            - listitem [ref=f19e185]:
+              - generic [ref=f19e186]:
+                - generic [ref=f19e187]: مسودة
+                - generic [ref=f19e188]: ٠ · 0%
+            - listitem [ref=f19e190]:
+              - generic [ref=f19e191]:
+                - generic [ref=f19e192]: بانتظار الموافقة
+                - generic [ref=f19e193]: ٠ · 0%
+            - listitem [ref=f19e195]:
+              - generic [ref=f19e196]:
+                - generic [ref=f19e197]: منشورة
+                - generic [ref=f19e198]: ٩ · 100%
+            - listitem [ref=f19e201]:
+              - generic [ref=f19e202]:
+                - generic [ref=f19e203]: ملغاة
+                - generic [ref=f19e204]: ٠ · 0%
+            - listitem [ref=f19e206]:
+              - generic [ref=f19e207]:
+                - generic [ref=f19e208]: منتهية
+                - generic [ref=f19e209]: ٠ · 0%
+          - generic [ref=f19e211]: أخفِ أي فعالية تخالف القواعد.

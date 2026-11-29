@@ -1,0 +1,68 @@
+- generic [ref=f9e3]:
+  - banner [ref=f9e4]:
+    - generic [ref=f9e5]:
+      - link "EMS home" [ref=f9e7] [cursor=pointer]:
+        - /url: /
+        - generic [ref=f9e15]: EMS
+      - generic [ref=f9e16]:
+        - button "Account menu" [ref=f9e18] [cursor=pointer]:
+          - generic [ref=f9e19]: A
+        - button "Menu" [ref=f9e22] [cursor=pointer]
+  - main [ref=f9e26]:
+    - generic [ref=f9e51]:
+      - link "Back to tickets" [ref=f9e52] [cursor=pointer]:
+        - /url: /tickets
+      - generic [ref=f9e55]:
+        - generic [ref=f9e56]:
+          - generic [ref=f9e59]:
+            - generic [ref=f9e61]:
+              - generic [ref=f9e62]: Concert
+              - generic [ref=f9e63]: Valid
+            - generic [ref=f9e64]:
+              - paragraph [ref=f9e65]: Scan at the gate
+              - heading "Desert Sound Concert · حفل صوت الصحراء" [level=1] [ref=f9e66]
+              - paragraph [ref=f9e67]:
+                - generic [ref=f9e70]: Tue 12 Jan, 21:00
+              - link "Diriyah Desert Stage, Riyadh · مسرح الدرعية الصحراوي، الرياض" [ref=f9e71] [cursor=pointer]:
+                - /url: https://www.google.com/maps/search/?api=1&query=Diriyah%20Desert%20Stage%2C%20Riyadh%20%C2%B7%20%D9%85%D8%B3%D8%B1%D8%AD%20%D8%A7%D9%84%D8%AF%D8%B1%D8%B9%D9%8A%D8%A9%20%D8%A7%D9%84%D8%B5%D8%AD%D8%B1%D8%A7%D9%88%D9%8A%D8%8C%20%D8%A7%D9%84%D8%B1%D9%8A%D8%A7%D8%B6
+              - generic [ref=f9e76]:
+                - generic [ref=f9e77]:
+                  - paragraph [ref=f9e78]: Holder
+                  - paragraph [ref=f9e79]:
+                    - generic [ref=f9e83]: Amira Hassan
+                - generic [ref=f9e84]:
+                  - paragraph [ref=f9e85]: Type
+                  - paragraph [ref=f9e86]: Seated · مقاعد
+                  - paragraph [ref=f9e87]: EGP 550
+                - generic [ref=f9e88]:
+                  - paragraph [ref=f9e89]: Issued
+                  - paragraph [ref=f9e90]: 26 Nov 2026
+                - generic [ref=f9e91]:
+                  - paragraph [ref=f9e92]: Booking details
+                  - link "CMWZQEWR" [ref=f9e93] [cursor=pointer]:
+                    - /url: /bookings/cmwzqewrv004e7238e72cr8rd
+          - generic [ref=f9e94]:
+            - img "Scan at the gate" [ref=f9e96]
+            - generic [ref=f9e97]:
+              - paragraph [ref=f9e98]: Ticket code
+              - paragraph [ref=f9e99]: EMS-cmwzqewg0000y7238gxnibu81-36F4FY
+            - paragraph [ref=f9e100]: Show this code at the gate. Each ticket scans once.
+        - generic [ref=f9e101]:
+          - button "PDF" [ref=f9e102] [cursor=pointer]
+          - button "Add to calendar" [ref=f9e106] [cursor=pointer]
+          - link [ref=f9e109] [cursor=pointer]:
+            - /url: /bookings/cmwzqewrv004e7238e72cr8rd
+            - button "Booking details" [ref=f9e110]
+        - generic [ref=f9e111]:
+          - paragraph [ref=f9e112]: Delta Events
+          - paragraph [ref=f9e113]: Refundable up to 72 hours before the event.
+  - navigation "Primary" [ref=f9e31]:
+    - generic [ref=f9e32]:
+      - link "Home" [ref=f9e33] [cursor=pointer]:
+        - /url: /
+      - link "Events" [ref=f9e38] [cursor=pointer]:
+        - /url: /events
+      - link "My tickets" [ref=f9e42] [cursor=pointer]:
+        - /url: /tickets
+      - link "Profile" [ref=f9e46] [cursor=pointer]:
+        - /url: /profile

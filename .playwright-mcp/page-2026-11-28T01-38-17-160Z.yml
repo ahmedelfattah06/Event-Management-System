@@ -1,0 +1,106 @@
+- generic [ref=f8e3]:
+  - complementary [ref=f8e4]:
+    - link "EMS home" [ref=f8e5] [cursor=pointer]:
+      - /url: /organizer
+      - generic [ref=f8e13]: EMS
+    - paragraph [ref=f8e14]: Organizer
+    - navigation "Organizer" [ref=f8e15]:
+      - link "Overview" [ref=f8e16] [cursor=pointer]:
+        - /url: /organizer
+      - link "My events" [ref=f8e22] [cursor=pointer]:
+        - /url: /organizer/events
+      - link "Scanner" [ref=f8e25] [cursor=pointer]:
+        - /url: /scanner
+    - generic [ref=f8e31]:
+      - generic [ref=f8e32]:
+        - generic [ref=f8e33]: "N"
+        - generic [ref=f8e34]:
+          - paragraph [ref=f8e35]: Nour El-Sayed
+          - paragraph [ref=f8e36]: organizer@ems.com
+      - generic [ref=f8e37]:
+        - button "Language" [ref=f8e38] [cursor=pointer]:
+          - generic [ref=f8e43]: AR
+        - button "Theme" [ref=f8e44] [cursor=pointer]
+      - link "Back to site" [ref=f8e47] [cursor=pointer]:
+        - /url: /
+  - main [ref=f8e51]:
+    - generic [ref=f8e52]:
+      - generic [ref=f8e53]:
+        - generic [ref=f8e54]:
+          - heading "Good to see you, Nour." [level=1] [ref=f8e55]
+          - paragraph [ref=f8e56]: Sales, gates and what's coming next.
+        - link [ref=f8e58] [cursor=pointer]:
+          - /url: /organizer/events/new
+          - button "Create event" [ref=f8e59]
+      - generic [ref=f8e67]:
+        - generic [ref=f8e68]:
+          - paragraph [ref=f8e70]: Revenue
+          - paragraph [ref=f8e75]: EGP 15,040
+          - paragraph [ref=f8e76]: 15 sales
+        - generic [ref=f8e77]:
+          - paragraph [ref=f8e79]: Tickets sold
+          - paragraph [ref=f8e83]: "51"
+          - paragraph [ref=f8e84]: 2,860 capacity
+        - generic [ref=f8e85]:
+          - paragraph [ref=f8e87]: Occupancy
+          - paragraph [ref=f8e92]: 2%
+          - paragraph [ref=f8e93]: 3 checked in
+        - generic [ref=f8e94]:
+          - paragraph [ref=f8e96]: Events
+          - paragraph [ref=f8e100]: "5"
+          - paragraph [ref=f8e101]: 5 published · 0 drafts
+      - generic [ref=f8e102]:
+        - generic [ref=f8e103]:
+          - generic [ref=f8e104]:
+            - heading "Upcoming events" [level=2] [ref=f8e105]
+            - link "My events" [ref=f8e106] [cursor=pointer]:
+              - /url: /organizer/events
+          - list [ref=f8e107]:
+            - listitem [ref=f8e108]:
+              - link "Cairo Jazz Festival · مهرجان القاهرة للجاز Sat 28 Nov, 07:28 · Cairo Opera House, Zamalek · دار الأوبرا المصرية، الزمالك 8/900" [ref=f8e109] [cursor=pointer]:
+                - /url: /organizer/events/cmwzqewee000b72387ocuwwae/dashboard
+                - generic [ref=f8e111]:
+                  - paragraph [ref=f8e112]: Cairo Jazz Festival · مهرجان القاهرة للجاز
+                  - paragraph [ref=f8e113]: Sat 28 Nov, 07:28 · Cairo Opera House, Zamalek · دار الأوبرا المصرية، الزمالك
+                  - generic [ref=f8e114]: 8/900
+            - listitem [ref=f8e120]:
+              - link "Ramadan Nights Exhibition · ليالي رمضان Fri 4 Dec, 19:00 · Old Zagazig Cultural Quarter · حي الزقازيق القديم 4/800" [ref=f8e121] [cursor=pointer]:
+                - /url: /organizer/events/cmwzqewft000u72388gv7lzy2/dashboard
+                - generic [ref=f8e123]:
+                  - paragraph [ref=f8e124]: Ramadan Nights Exhibition · ليالي رمضان
+                  - paragraph [ref=f8e125]: Fri 4 Dec, 19:00 · Old Zagazig Cultural Quarter · حي الزقازيق القديم
+                  - generic [ref=f8e126]: 4/800
+            - listitem [ref=f8e132]:
+              - link "Arabic Calligraphy Workshop · ورشة الخط العربي Sun 6 Dec, 10:00 · Bibliotheca Alexandrina, Alexandria · مكتبة الإسكندرية 3/60" [ref=f8e133] [cursor=pointer]:
+                - /url: /organizer/events/cmwzqewf4000l7238srx0fagg/dashboard
+                - generic [ref=f8e135]:
+                  - paragraph [ref=f8e136]: Arabic Calligraphy Workshop · ورشة الخط العربي
+                  - paragraph [ref=f8e137]: Sun 6 Dec, 10:00 · Bibliotheca Alexandrina, Alexandria · مكتبة الإسكندرية
+                  - generic [ref=f8e138]: 3/60
+            - listitem [ref=f8e144]:
+              - link "Alexandria Book Fair · معرض الإسكندرية للكتاب Sun 13 Dec, 11:00 · Alexandria Library Plaza, Corniche · ساحة مكتبة الإسكندرية، الكورنيش 28/500" [ref=f8e145] [cursor=pointer]:
+                - /url: /organizer/events/cmwzqewgk00177238pfb94bm8/dashboard
+                - generic [ref=f8e147]:
+                  - paragraph [ref=f8e148]: Alexandria Book Fair · معرض الإسكندرية للكتاب
+                  - paragraph [ref=f8e149]: Sun 13 Dec, 11:00 · Alexandria Library Plaza, Corniche · ساحة مكتبة الإسكندرية، الكورنيش
+                  - generic [ref=f8e150]: 28/500
+            - listitem [ref=f8e156]:
+              - link "Startup Summit Cairo · قمة الشركات الناشئة Fri 18 Dec, 09:00 · Cairo Convention Centre, Nasr City · مركز القاهرة للمؤتمرات، مدينة نصر 8/600" [ref=f8e157] [cursor=pointer]:
+                - /url: /organizer/events/cmwzqeweu000g72388vy1m8yh/dashboard
+                - generic [ref=f8e159]:
+                  - paragraph [ref=f8e160]: Startup Summit Cairo · قمة الشركات الناشئة
+                  - paragraph [ref=f8e161]: Fri 18 Dec, 09:00 · Cairo Convention Centre, Nasr City · مركز القاهرة للمؤتمرات، مدينة نصر
+                  - generic [ref=f8e162]: 8/600
+        - complementary [ref=f8e168]:
+          - generic [ref=f8e169]:
+            - heading "Gate progress" [level=2] [ref=f8e170]
+            - paragraph [ref=f8e171]:
+              - text: "3"
+              - generic [ref=f8e172]: / 51
+            - link "Gate scanner" [ref=f8e175] [cursor=pointer]:
+              - /url: /scanner
+          - generic [ref=f8e181]:
+            - paragraph [ref=f8e182]: Confirmed bookings
+            - paragraph [ref=f8e183]: "18"
+            - link "My events" [ref=f8e184] [cursor=pointer]:
+              - /url: /organizer/events

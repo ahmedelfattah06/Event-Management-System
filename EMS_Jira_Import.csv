@@ -1,0 +1,67 @@
+﻿Issue Id,Issue Type,Summary,Description,Parent,Priority,Story Points,Labels,Sprint
+1,Epic,Project Documentation & Analysis,"Requirements, SRS, user stories and business rules.",,Medium,,,
+2,Epic,UML Diagrams (Lucidchart),"Use Case, Activity, Class, Object, Sequence, Component and Deployment diagrams.",,Medium,,,
+3,Epic,Project Setup & Tooling,"Jira, GitHub, repo scaffold, database schema and seed data.",,Medium,,,
+4,Epic,User & Authentication Management,"Register, login, JWT, RBAC, profile.",,Medium,,,
+5,Epic,Event Management,"Create, edit, publish and search events and ticket types.",,Medium,,,
+6,Epic,Ticket Booking & Payment,"Booking with hold, mock payment, cancellation and refunds.",,Medium,,,
+7,Epic,QR Code & Attendance,"QR generation, ticket PDF, scanner and check-in.",,Medium,,,
+8,Epic,Organizer Dashboard & Reports,"KPIs, charts, attendee list, CSV export.",,Medium,,,
+9,Epic,UI/UX Design,"Wireframes, design system and responsive screens.",,Medium,,,
+10,Epic,"Testing, Deployment & Delivery","Test cases, bug fixing, deployment, final report and presentation.",,Medium,,,
+101,Task,"Write introduction, problem statement, objectives and scope",Sections 1.1-1.5 of the project documentation.,1,High,3,Member-2,Sprint 1
+102,Task,Define actors and stakeholders,"Visitor, Attendee, Organizer, Gate Staff, Admin, Payment Gateway, Email Service.",1,High,2,Member-2,Sprint 1
+103,Task,Write functional requirements FR-1 to FR-6,"Event creation, booking, QR, attendance, dashboard, accounts.",1,High,5,Member-2,Sprint 1
+104,Task,Write non-functional requirements and business rules,"Security, performance, availability, usability, reliability.",1,Medium,3,Member-2,Sprint 1
+105,Task,Write user stories US-1 to US-10 with priorities,As a <role> I want <goal> so that <benefit>.,1,High,3,Member-2,Sprint 1
+106,Task,Review and merge the final documentation,"Consistency check across requirements, diagrams and backlog.",1,Medium,3,Member-1,Sprint 3
+107,Task,Draw Use Case Diagram,"All actors, include/extend relations, system boundary.",2,High,3,Member-2,Sprint 1
+108,Task,Write Use Case specification: Book Ticket,"Main flow, alternative flows, pre/post conditions.",2,Medium,2,Member-2,Sprint 1
+109,Task,Write Use Case specification: Scan QR Code,"Main flow and alternative flows (used, invalid, cancelled).",2,Medium,2,Member-2,Sprint 1
+110,Task,Draw Activity Diagram: Event Creation,Swimlanes Organizer / System / Admin.,2,High,3,Member-3,Sprint 1
+111,Task,Draw Activity Diagram: Ticket Booking and QR issuing,"Swimlanes Attendee / System / Payment Gateway, with fork/join.",2,High,3,Member-3,Sprint 1
+112,Task,Draw Activity Diagram: Attendance check-in,"Swimlanes Gate Staff / System, with decisions.",2,Medium,2,Member-3,Sprint 1
+113,Task,Draw Class Diagram,"Classes, attributes, methods, inheritance and multiplicity.",2,High,5,Member-4,Sprint 1
+114,Task,Draw Object Diagram,Snapshot of Ahmed's VIP booking scenario.,2,Medium,2,Member-4,Sprint 2
+115,Task,Draw Sequence Diagram: Book Ticket and Payment,With alt fragments for availability and payment result.,2,High,5,Member-3,Sprint 2
+116,Task,Draw Sequence Diagram: Scan QR and Check-in,"Valid, used, invalid and cancelled paths.",2,High,3,Member-3,Sprint 2
+117,Task,Draw Sequence Diagram: Create Event,Including admin approval option.,2,Medium,3,Member-1,Sprint 2
+118,Task,Draw Sequence Diagram: Organizer Dashboard,"Parallel queries for sales, attendance and revenue.",2,Low,2,Member-1,Sprint 2
+119,Task,Draw Component Diagram,"Components, provided and required interfaces, external systems.",2,High,3,Member-1,Sprint 2
+120,Task,Draw Deployment Diagram,"Nodes, artifacts and protocols.",2,Medium,3,Member-1,Sprint 2
+121,Task,Share all Lucidchart links with the instructor,Set sharing to Anyone with the link can view and add links to the report.,2,High,1,Member-1,Sprint 3
+122,Task,Create Jira project and invite all members and the instructor,"Scrum template, project key EMS, board columns To Do / In Progress / In Review / Done.",3,Highest,2,Member-1,Sprint 1
+123,Task,Create GitHub repository and branching strategy,"main, develop and feature/* branches; pull request review rule.",3,High,2,Member-1,Sprint 1
+124,Task,Scaffold backend and frontend projects,"Monorepo with backend and frontend folders, linting, env files.",3,High,3,Member-4,Sprint 2
+125,Task,Design and migrate the database schema,"Users, events, ticket types, bookings, tickets, payments, attendance.",3,High,5,Member-4,Sprint 2
+126,Task,Write seed data script,"Demo users, events, ticket types and bookings.",3,Medium,3,Member-4,Sprint 2
+127,Story,As a user I can register and log in,"Validation, bcrypt hashing, JWT.",4,High,5,Member-2,Sprint 2
+128,Story,As a user I can reset my password,Forgot and reset password flow.,4,Low,3,Member-1,Sprint 3
+129,Story,As a user I can edit my profile,"Name, phone and password change.",4,Low,2,Member-1,Sprint 3
+130,Task,Implement role-based access control middleware,"ATTENDEE, ORGANIZER, STAFF, ADMIN with ownership checks.",4,High,5,Member-2,Sprint 2
+131,Story,As an admin I can approve organizers and manage users,Approval queue and activate/deactivate users.,4,Medium,5,Member-2,Sprint 3
+132,Story,As an organizer I can create an event,"Basic info, image upload, capacity and validation.",5,Highest,8,Member-2,Sprint 2
+133,Story,As an organizer I can define ticket types and prices,"Regular, VIP, Early Bird with quantity and sale window.",5,High,5,Member-2,Sprint 2
+134,Story,"As an organizer I can edit, publish or cancel an event","Draft, pending approval, published and cancelled states.",5,High,5,Member-2,Sprint 2
+135,Story,As an attendee I can search and filter events,"By category, date, location and price.",5,High,5,Member-1,Sprint 2
+136,Story,As an attendee I can view event details,"Info, availability and ticket picker.",5,High,3,Member-1,Sprint 2
+137,Story,As an attendee I can book tickets with a 10-minute hold,"Availability check, transaction, no overbooking.",6,Highest,8,Member-3,Sprint 2
+138,Story,As an attendee I can pay online (mock gateway),"Test cards, success and failure paths.",6,High,5,Member-3,Sprint 3
+139,Task,Implement hold-expiry background job,Expire pending bookings and release stock.,6,Medium,3,Member-3,Sprint 3
+140,Story,As an attendee I can cancel my booking and get a refund,Refund policy based on event deadline.,6,Medium,5,Member-3,Sprint 3
+141,Story,As an attendee I can see my bookings and tickets,My Tickets page.,6,High,3,Member-1,Sprint 3
+142,Story,System generates a unique signed QR code per ticket,"HMAC-signed token, no personal data in the QR.",7,Highest,5,Member-3,Sprint 3
+143,Story,Attendee receives the ticket by email and can download a PDF,"Email template, PDF with QR.",7,High,5,Member-3,Sprint 3
+144,Story,Gate staff can scan QR codes to check attendees in,Camera scanner and result states.,7,Highest,8,Member-4,Sprint 3
+145,Task,Implement check-in validation API,"GRANTED, ALREADY_USED, INVALID, WRONG_EVENT, CANCELLED.",7,Highest,5,Member-3,Sprint 3
+146,Story,Organizer can check in manually and assign gate staff,Manual check-in and staff assignment.,7,Medium,3,Member-4,Sprint 3
+147,Story,Organizer dashboard with sales and attendance KPIs,"Tickets sold, revenue, occupancy, checked-in.",8,High,8,Member-4,Sprint 3
+148,Story,"Dashboard charts: sales by day, by ticket type, check-ins by hour","Recharts line, bar and pie charts.",8,Medium,5,Member-4,Sprint 3
+149,Story,Organizer can view and export the attendee list,"Search, filter and CSV export.",8,Low,3,Member-4,Sprint 3
+150,Task,Create wireframes for main screens,"Home, event details, checkout, My Tickets, dashboard, scanner.",9,High,5,Member-1,Sprint 2
+151,Task,Build the design system and shared components,"Colors, typography, buttons, forms, ticket component.",9,High,5,Member-1,Sprint 2
+152,Task,Arabic and English support with RTL layout,i18n files and layout mirroring.,9,Medium,3,Member-1,Sprint 3
+153,Task,Write test cases TC-1 to TC-7 and run them,"Booking, payment, QR, roles and expiry scenarios.",10,High,5,Member-4,Sprint 3
+154,Task,Fix bugs found during testing,Track each bug as a Bug issue linked to this task.,10,High,3,Member-4,Sprint 3
+155,Task,Deploy the application and verify the live link,"Frontend and backend hosting, environment variables.",10,Medium,3,Member-1,Sprint 3
+156,Task,Prepare final presentation and demo,"Slides, live demo script and Q&A preparation.",10,High,3,Member-1,Sprint 3

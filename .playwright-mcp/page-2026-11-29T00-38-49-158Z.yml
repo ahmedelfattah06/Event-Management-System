@@ -1,0 +1,23 @@
+- generic [ref=f9e3]:
+  - banner [ref=f9e4]:
+    - generic [ref=f9e5]:
+      - link "EMS home" [ref=f9e7] [cursor=pointer]:
+        - /url: /
+        - generic [ref=f9e15]: EMS
+      - generic [ref=f9e16]:
+        - button "Account menu" [ref=f9e18] [cursor=pointer]:
+          - generic [ref=f9e19]: A
+        - button "Menu" [ref=f9e22] [cursor=pointer]
+  - main [ref=f9e26]:
+    - status [ref=f9e27]:
+      - paragraph [ref=f9e30]: Loading…
+  - navigation "Primary" [ref=f9e31]:
+    - generic [ref=f9e32]:
+      - link "Home" [ref=f9e33] [cursor=pointer]:
+        - /url: /
+      - link "Events" [ref=f9e38] [cursor=pointer]:
+        - /url: /events
+      - link "My tickets" [ref=f9e42] [cursor=pointer]:
+        - /url: /tickets
+      - link "Profile" [ref=f9e46] [cursor=pointer]:
+        - /url: /profile

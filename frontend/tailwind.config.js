@@ -5,17 +5,17 @@ export default {
   theme: {
     extend: {
       colors: {
-        ink: 'var(--ink)',
-        paper: 'var(--paper)',
-        stub: 'var(--stub)',
-        mist: 'var(--mist)',
-        ultra: 'var(--ultra)',
-        marigold: 'var(--marigold)',
-        granted: 'var(--granted)',
-        used: 'var(--used)',
-        invalid: 'var(--invalid)',
-        muted: 'var(--muted)',
-        surface: 'var(--surface)',
+        ink: 'rgb(var(--ink-rgb) / <alpha-value>)',
+        paper: 'rgb(var(--paper-rgb) / <alpha-value>)',
+        stub: 'rgb(var(--stub-rgb) / <alpha-value>)',
+        mist: 'rgb(var(--mist-rgb) / <alpha-value>)',
+        ultra: 'rgb(var(--ultra-rgb) / <alpha-value>)',
+        marigold: 'rgb(var(--marigold-rgb) / <alpha-value>)',
+        granted: 'rgb(var(--granted-rgb) / <alpha-value>)',
+        used: 'rgb(var(--used-rgb) / <alpha-value>)',
+        invalid: 'rgb(var(--invalid-rgb) / <alpha-value>)',
+        muted: 'rgb(var(--muted-rgb) / <alpha-value>)',
+        surface: 'rgb(var(--surface-rgb) / <alpha-value>)',
       },
       fontFamily: {
         display: ['"Bricolage Grotesque"', '"IBM Plex Sans Arabic"', 'sans-serif'],

@@ -1,0 +1,28 @@
+- generic [ref=f9e3]:
+  - complementary [ref=f9e4]:
+    - link "EMS home" [ref=f9e5] [cursor=pointer]:
+      - /url: /organizer
+      - generic [ref=f9e13]: EMS
+    - paragraph [ref=f9e14]: Organizer
+    - navigation "Organizer" [ref=f9e15]:
+      - link "Overview" [ref=f9e16] [cursor=pointer]:
+        - /url: /organizer
+      - link "My events" [ref=f9e22] [cursor=pointer]:
+        - /url: /organizer/events
+      - link "Scanner" [ref=f9e25] [cursor=pointer]:
+        - /url: /scanner
+    - generic [ref=f9e31]:
+      - generic [ref=f9e32]:
+        - generic [ref=f9e33]: "N"
+        - generic [ref=f9e34]:
+          - paragraph [ref=f9e35]: Nour El-Sayed
+          - paragraph [ref=f9e36]: organizer@ems.com
+      - generic [ref=f9e37]:
+        - button "Language" [ref=f9e38] [cursor=pointer]:
+          - generic [ref=f9e43]: AR
+        - button "Theme" [ref=f9e44] [cursor=pointer]
+      - link "Back to site" [ref=f9e47] [cursor=pointer]:
+        - /url: /
+  - main [ref=f9e51]:
+    - status [ref=f9e52]:
+      - paragraph [ref=f9e55]: Loading…

@@ -1,0 +1,120 @@
+- generic [ref=f3e7]:
+  - complementary [ref=f3e8]:
+    - link "EMS home" [ref=f3e9] [cursor=pointer]:
+      - /url: /admin
+      - generic [ref=f3e17]: EMS
+    - paragraph [ref=f3e18]: Admin
+    - navigation "Admin" [ref=f3e19]:
+      - link "Overview" [ref=f3e20] [cursor=pointer]:
+        - /url: /admin
+      - link "Users" [ref=f3e26] [cursor=pointer]:
+        - /url: /admin/users
+      - link "Approvals" [ref=f3e32] [cursor=pointer]:
+        - /url: /admin/approvals
+      - link "Events" [ref=f3e36] [cursor=pointer]:
+        - /url: /admin/events
+      - link "Scanner" [ref=f3e39] [cursor=pointer]:
+        - /url: /scanner
+    - generic [ref=f3e45]:
+      - generic [ref=f3e46]:
+        - generic [ref=f3e47]: D
+        - generic [ref=f3e48]:
+          - paragraph [ref=f3e49]: Dina Fahmy
+          - paragraph [ref=f3e50]: admin@ems.com
+      - generic [ref=f3e51]:
+        - button "Language" [ref=f3e52] [cursor=pointer]:
+          - generic [ref=f3e57]: AR
+        - button "Theme" [ref=f3e58] [cursor=pointer]
+      - link "Back to site" [ref=f3e61] [cursor=pointer]:
+        - /url: /
+  - main [ref=f3e65]:
+    - generic [ref=f3e66]:
+      - generic [ref=f3e67]:
+        - generic [ref=f3e68]:
+          - heading "Admin" [level=1] [ref=f3e69]
+          - paragraph [ref=f3e70]: Accounts, approvals and moderation.
+        - link [ref=f3e72] [cursor=pointer]:
+          - /url: /admin/approvals
+          - button "Review approvals" [ref=f3e73]
+      - generic [ref=f3e77]:
+        - generic [ref=f3e78]:
+          - paragraph [ref=f3e80]: Users
+          - paragraph [ref=f3e87]: "10"
+          - paragraph [ref=f3e88]: Registered
+        - generic [ref=f3e89]:
+          - paragraph [ref=f3e91]: Events
+          - paragraph [ref=f3e95]: "9"
+          - paragraph [ref=f3e96]: Moderate events
+        - generic [ref=f3e97]:
+          - paragraph [ref=f3e99]: Revenue
+          - paragraph [ref=f3e104]: EGP 45,240
+          - paragraph [ref=f3e105]: Confirmed bookings
+        - generic [ref=f3e106]:
+          - paragraph [ref=f3e108]: Tickets sold
+          - paragraph [ref=f3e112]: "74"
+          - paragraph [ref=f3e113]: 25 confirmed bookings
+        - generic [ref=f3e114]:
+          - paragraph [ref=f3e116]: Organizers waiting
+          - paragraph [ref=f3e121]: "0"
+          - paragraph [ref=f3e122]: Organizer accounts
+        - generic [ref=f3e123]:
+          - paragraph [ref=f3e125]: Events waiting
+          - paragraph [ref=f3e129]: "0"
+          - paragraph [ref=f3e130]: Events waiting for approval
+        - generic [ref=f3e131]:
+          - paragraph [ref=f3e133]: Confirmed bookings
+          - paragraph [ref=f3e138]: "25"
+          - paragraph [ref=f3e139]: Confirmed
+        - generic [ref=f3e140]:
+          - paragraph [ref=f3e141]: Quick actions
+          - generic [ref=f3e142]:
+            - link "Review approvals" [ref=f3e143] [cursor=pointer]:
+              - /url: /admin/approvals
+            - link "Manage users" [ref=f3e144] [cursor=pointer]:
+              - /url: /admin/users
+            - link "Moderate events" [ref=f3e145] [cursor=pointer]:
+              - /url: /admin/events
+      - generic [ref=f3e146]:
+        - generic [ref=f3e147]:
+          - heading "Accounts by role" [level=2] [ref=f3e148]
+          - list [ref=f3e149]:
+            - listitem [ref=f3e150]:
+              - generic [ref=f3e151]:
+                - generic [ref=f3e152]: Attendee
+                - generic [ref=f3e153]: 5 · 50%
+            - listitem [ref=f3e156]:
+              - generic [ref=f3e157]:
+                - generic [ref=f3e158]: Organizer
+                - generic [ref=f3e159]: 2 · 20%
+            - listitem [ref=f3e162]:
+              - generic [ref=f3e163]:
+                - generic [ref=f3e164]: Gate staff
+                - generic [ref=f3e165]: 2 · 20%
+            - listitem [ref=f3e168]:
+              - generic [ref=f3e169]:
+                - generic [ref=f3e170]: Admin
+                - generic [ref=f3e171]: 1 · 10%
+        - generic [ref=f3e174]:
+          - heading "Events by status" [level=2] [ref=f3e175]
+          - list [ref=f3e176]:
+            - listitem [ref=f3e177]:
+              - generic [ref=f3e178]:
+                - generic [ref=f3e179]: Draft
+                - generic [ref=f3e180]: 0 · 0%
+            - listitem [ref=f3e182]:
+              - generic [ref=f3e183]:
+                - generic [ref=f3e184]: Waiting for approval
+                - generic [ref=f3e185]: 0 · 0%
+            - listitem [ref=f3e187]:
+              - generic [ref=f3e188]:
+                - generic [ref=f3e189]: Published
+                - generic [ref=f3e190]: 9 · 100%
+            - listitem [ref=f3e193]:
+              - generic [ref=f3e194]:
+                - generic [ref=f3e195]: Cancelled
+                - generic [ref=f3e196]: 0 · 0%
+            - listitem [ref=f3e198]:
+              - generic [ref=f3e199]:
+                - generic [ref=f3e200]: Completed
+                - generic [ref=f3e201]: 0 · 0%
+          - generic [ref=f3e203]: Unpublish anything that breaks the rules.

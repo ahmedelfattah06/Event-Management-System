@@ -140,8 +140,15 @@ export async function manualCheckin(
   let ticketId: string | undefined;
 
   if (input.ticketCode) {
-    const ticket = await prisma.ticket.findUnique({
-      where: { ticketCode: input.ticketCode.trim().toUpperCase() },
+    // Ticket codes embed the (lowercase) event id, so a plain uppercase lookup
+    // misses them. Try the code as typed, fully upper-cased, and the canonical
+    // form rebuilt from this event's id plus the typed suffix.
+    const raw = input.ticketCode.trim();
+    const candidates = new Set([raw, raw.toUpperCase()]);
+    const suffix = /-([A-Za-z0-9]{6})$/.exec(raw);
+    if (suffix) candidates.add(`EMS-${event.id}-${suffix[1].toUpperCase()}`);
+    const ticket = await prisma.ticket.findFirst({
+      where: { ticketCode: { in: [...candidates] } },
       select: { id: true },
     });
     ticketId = ticket?.id;

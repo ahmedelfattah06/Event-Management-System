@@ -1,0 +1,262 @@
+- generic [ref=f14e3]:
+  - banner [ref=f14e4]:
+    - generic [ref=f14e5]:
+      - generic [ref=f14e6]:
+        - link "EMS home" [ref=f14e7] [cursor=pointer]:
+          - /url: /
+          - generic [ref=f14e15]: EMS
+        - navigation "Main" [ref=f14e16]:
+          - link "تصفّح الفعاليات" [ref=f14e17] [cursor=pointer]:
+            - /url: /events
+          - link "كيف يعمل" [ref=f14e18] [cursor=pointer]:
+            - /url: /#how
+          - link "للمنظّمين" [ref=f14e19] [cursor=pointer]:
+            - /url: /register?role=ORGANIZER
+      - generic [ref=f14e20]:
+        - generic [ref=f14e21]:
+          - button "اللغة" [ref=f14e22] [cursor=pointer]:
+            - generic [ref=f14e27]: EN
+          - button "المظهر" [ref=f14e28] [cursor=pointer]
+        - button "قائمة الحساب" [ref=f14e119] [cursor=pointer]:
+          - generic [ref=f14e120]: A
+  - main [ref=f14e35]:
+    - generic [ref=f14e36]:
+      - generic [ref=f14e37]:
+        - heading "الفعاليات" [level=1] [ref=f14e38]
+        - paragraph [ref=f14e39]: كل ما هو معروض في مصر والمنطقة.
+      - generic [ref=f14e40]:
+        - heading "الفلاتر" [level=2] [ref=f14e43]
+        - generic [ref=f14e44]:
+          - generic [ref=f14e45]:
+            - generic [ref=f14e46]: بحث
+            - textbox "بحث" [ref=f14e48]:
+              - /placeholder: ابحث بالاسم أو المكان أو المدينة
+          - generic [ref=f14e49]:
+            - generic [ref=f14e50]: الفئة
+            - combobox "الفئة" [ref=f14e51]:
+              - option "كل الفئات" [selected]
+              - option "مؤتمر"
+              - option "ورشة"
+              - option "حفل"
+              - option "رياضة"
+              - option "معرض"
+          - generic [ref=f14e52]:
+            - generic [ref=f14e53]: المدينة أو المكان
+            - textbox "المدينة أو المكان" [ref=f14e54]:
+              - /placeholder: القاهرة، الإسكندرية، دبي…
+          - generic [ref=f14e55]:
+            - generic [ref=f14e56]: من تاريخ
+            - textbox "من تاريخ" [ref=f14e57]
+          - generic [ref=f14e58]:
+            - generic [ref=f14e59]: إلى تاريخ
+            - textbox "إلى تاريخ" [ref=f14e60]
+          - generic [ref=f14e61]:
+            - generic [ref=f14e62]: أقصى سعر
+            - spinbutton "أقصى سعر" [ref=f14e63]
+          - generic [ref=f14e64]:
+            - generic [ref=f14e65]: الترتيب
+            - combobox "الترتيب" [ref=f14e66]:
+              - option "الأقرب أولًا" [selected]
+              - option "الأقل سعرًا"
+              - option "الأعلى سعرًا"
+              - option "الأحدث إضافة"
+        - generic [ref=f14e67]:
+          - button "تطبيق الفلاتر" [ref=f14e68] [cursor=pointer]
+          - button "مسح الفلاتر" [ref=f14e69] [cursor=pointer]
+      - paragraph [ref=f14e74]: 8 فعاليات
+      - generic [ref=f14e76]:
+        - link "Ramadan Nights Exhibition · ليالي رمضان" [ref=f14e123] [cursor=pointer]:
+          - /url: /events/cmwzqewft000u72388gv7lzy2
+          - generic [ref=f14e124]:
+            - generic [ref=f14e127]:
+              - generic [ref=f14e128]: معرض
+              - generic [ref=f14e130]:
+                - generic [ref=f14e131]: "04"
+                - generic [ref=f14e132]: Dec
+            - generic [ref=f14e133]:
+              - generic [ref=f14e134]:
+                - generic [ref=f14e135]: الجمعة، ٤ ديسمبر
+                - generic [ref=f14e136]: ٠٧:٠٠ م
+              - heading "Ramadan Nights Exhibition · ليالي رمضان" [level=3] [ref=f14e137]
+              - paragraph [ref=f14e138]:
+                - generic [ref=f14e142]: Old Zagazig Cultural Quarter · حي الزقازيق القديم
+            - generic [ref=f14e143]:
+              - generic [ref=f14e144]:
+                - paragraph [ref=f14e145]: السعر
+                - paragraph [ref=f14e146]: يبدأ من ‏٠ ج.م.‏
+              - generic [ref=f14e147]: 796 تذكرة متاحة
+        - link "Arabic Calligraphy Workshop · ورشة الخط العربي" [ref=f14e148] [cursor=pointer]:
+          - /url: /events/cmwzqewf4000l7238srx0fagg
+          - generic [ref=f14e149]:
+            - generic [ref=f14e152]:
+              - generic [ref=f14e153]: ورشة
+              - generic [ref=f14e155]:
+                - generic [ref=f14e156]: "06"
+                - generic [ref=f14e157]: Dec
+            - generic [ref=f14e158]:
+              - generic [ref=f14e159]:
+                - generic [ref=f14e160]: الأحد، ٦ ديسمبر
+                - generic [ref=f14e161]: ١٠:٠٠ ص
+              - heading "Arabic Calligraphy Workshop · ورشة الخط العربي" [level=3] [ref=f14e162]
+              - paragraph [ref=f14e163]:
+                - generic [ref=f14e167]: Bibliotheca Alexandrina, Alexandria · مكتبة الإسكندرية
+            - generic [ref=f14e168]:
+              - generic [ref=f14e169]:
+                - paragraph [ref=f14e170]: السعر
+                - paragraph [ref=f14e171]: يبدأ من ‏٣٠٠ ج.م.‏
+              - generic [ref=f14e172]: 57 تذكرة متاحة
+        - link "Alexandria Book Fair · معرض الإسكندرية للكتاب" [ref=f14e173] [cursor=pointer]:
+          - /url: /events/cmwzqewgk00177238pfb94bm8
+          - generic [ref=f14e174]:
+            - generic [ref=f14e177]:
+              - generic [ref=f14e178]: معرض
+              - generic [ref=f14e180]:
+                - generic [ref=f14e181]: "13"
+                - generic [ref=f14e182]: Dec
+            - generic [ref=f14e183]:
+              - generic [ref=f14e184]:
+                - generic [ref=f14e185]: الأحد، ١٣ ديسمبر
+                - generic [ref=f14e186]: ١١:٠٠ ص
+              - heading "Alexandria Book Fair · معرض الإسكندرية للكتاب" [level=3] [ref=f14e187]
+              - paragraph [ref=f14e188]:
+                - generic [ref=f14e192]: Alexandria Library Plaza, Corniche · ساحة مكتبة الإسكندرية، الكورنيش
+            - generic [ref=f14e193]:
+              - generic [ref=f14e194]:
+                - paragraph [ref=f14e195]: السعر
+                - paragraph [ref=f14e196]: يبدأ من ‏١٠٠ ج.م.‏
+              - generic [ref=f14e197]: آخر 2 تذاكر
+        - link "Startup Summit Cairo · قمة الشركات الناشئة" [ref=f14e200] [cursor=pointer]:
+          - /url: /events/cmwzqeweu000g72388vy1m8yh
+          - generic [ref=f14e201]:
+            - generic [ref=f14e204]:
+              - generic [ref=f14e205]: مؤتمر
+              - generic [ref=f14e207]:
+                - generic [ref=f14e208]: "18"
+                - generic [ref=f14e209]: Dec
+            - generic [ref=f14e210]:
+              - generic [ref=f14e211]:
+                - generic [ref=f14e212]: الجمعة، ١٨ ديسمبر
+                - generic [ref=f14e213]: ٠٩:٠٠ ص
+              - heading "Startup Summit Cairo · قمة الشركات الناشئة" [level=3] [ref=f14e214]
+              - paragraph [ref=f14e215]:
+                - generic [ref=f14e219]: Cairo Convention Centre, Nasr City · مركز القاهرة للمؤتمرات، مدينة نصر
+            - generic [ref=f14e220]:
+              - generic [ref=f14e221]:
+                - paragraph [ref=f14e222]: السعر
+                - paragraph [ref=f14e223]: يبدأ من ‏٠ ج.م.‏
+              - generic [ref=f14e224]: 592 تذكرة متاحة
+        - link "Al Ahly vs Zamalek — Derby Night · ليلة الديربي" [ref=f14e225] [cursor=pointer]:
+          - /url: /events/cmwzqewff000p7238lq4adcqr
+          - generic [ref=f14e226]:
+            - generic [ref=f14e229]:
+              - generic [ref=f14e230]: رياضة
+              - generic [ref=f14e232]:
+                - generic [ref=f14e233]: "28"
+                - generic [ref=f14e234]: Dec
+            - generic [ref=f14e235]:
+              - generic [ref=f14e236]:
+                - generic [ref=f14e237]: الاثنين، ٢٨ ديسمبر
+                - generic [ref=f14e238]: ٠٧:٠٠ م
+              - heading "Al Ahly vs Zamalek — Derby Night · ليلة الديربي" [level=3] [ref=f14e239]
+              - paragraph [ref=f14e240]:
+                - generic [ref=f14e244]: Cairo International Stadium, Nasr City · استاد القاهرة الدولي
+            - generic [ref=f14e245]:
+              - generic [ref=f14e246]:
+                - paragraph [ref=f14e247]: السعر
+                - paragraph [ref=f14e248]: يبدأ من ‏٣٥٠ ج.م.‏
+              - generic [ref=f14e249]: 3994 تذكرة متاحة
+        - link "Nile Rooftop Sessions · جلسات سطح النيل" [ref=f14e250] [cursor=pointer]:
+          - /url: /events/cmwzqewgs001b7238h3f73cj7
+          - generic [ref=f14e251]:
+            - generic [ref=f14e254]:
+              - generic [ref=f14e255]: حفل
+              - generic [ref=f14e257]:
+                - generic [ref=f14e258]: "02"
+                - generic [ref=f14e259]: Jan
+            - generic [ref=f14e260]:
+              - generic [ref=f14e261]:
+                - generic [ref=f14e262]: السبت، ٢ يناير
+                - generic [ref=f14e263]: ٠٨:٠٠ م
+              - heading "Nile Rooftop Sessions · جلسات سطح النيل" [level=3] [ref=f14e264]
+              - paragraph [ref=f14e265]:
+                - generic [ref=f14e269]: Zamalek Rooftop, Cairo · سطح الزمالك، القاهرة
+            - generic [ref=f14e270]:
+              - generic [ref=f14e271]:
+                - paragraph [ref=f14e272]: السعر
+                - paragraph [ref=f14e273]: يبدأ من ‏٥٠٠ ج.م.‏
+              - generic [ref=f14e274]: 120 تذكرة متاحة
+        - link "Desert Sound Concert · حفل صوت الصحراء" [ref=f14e275] [cursor=pointer]:
+          - /url: /events/cmwzqewg0000y7238gxnibu81
+          - generic [ref=f14e276]:
+            - generic [ref=f14e279]:
+              - generic [ref=f14e280]: حفل
+              - generic [ref=f14e282]:
+                - generic [ref=f14e283]: "12"
+                - generic [ref=f14e284]: Jan
+            - generic [ref=f14e285]:
+              - generic [ref=f14e286]:
+                - generic [ref=f14e287]: الثلاثاء، ١٢ يناير
+                - generic [ref=f14e288]: ٠٩:٠٠ م
+              - heading "Desert Sound Concert · حفل صوت الصحراء" [level=3] [ref=f14e289]
+              - paragraph [ref=f14e290]:
+                - generic [ref=f14e294]: Diriyah Desert Stage, Riyadh · مسرح الدرعية الصحراوي، الرياض
+            - generic [ref=f14e295]:
+              - generic [ref=f14e296]:
+                - paragraph [ref=f14e297]: السعر
+                - paragraph [ref=f14e298]: يبدأ من ‏٢٠٠ ج.م.‏
+              - generic [ref=f14e299]: 2994 تذكرة متاحة
+        - link "Dubai Design Week · أسبوع دبي للتصميم" [ref=f14e300] [cursor=pointer]:
+          - /url: /events/cmwzqewg900137238c4bavvib
+          - generic [ref=f14e301]:
+            - generic [ref=f14e304]:
+              - generic [ref=f14e305]: معرض
+              - generic [ref=f14e307]:
+                - generic [ref=f14e308]: "27"
+                - generic [ref=f14e309]: Jan
+            - generic [ref=f14e310]:
+              - generic [ref=f14e311]:
+                - generic [ref=f14e312]: الأربعاء، ٢٧ يناير
+                - generic [ref=f14e313]: ١٠:٠٠ ص
+              - heading "Dubai Design Week · أسبوع دبي للتصميم" [level=3] [ref=f14e314]
+              - paragraph [ref=f14e315]:
+                - generic [ref=f14e319]: Dubai Design District (d3) · حي دبي للتصميم
+            - generic [ref=f14e320]:
+              - generic [ref=f14e321]:
+                - paragraph [ref=f14e322]: السعر
+                - paragraph [ref=f14e323]: يبدأ من ‏١٥٠ ج.م.‏
+              - generic [ref=f14e324]: 1198 تذكرة متاحة
+  - contentinfo [ref=f14e83]:
+    - generic [ref=f14e84]:
+      - generic [ref=f14e85]:
+        - link "EMS home" [ref=f14e86] [cursor=pointer]:
+          - /url: /
+          - generic [ref=f14e94]: EMS
+        - paragraph [ref=f14e95]: شباك التذاكر للقاهرة والإسكندرية والمنطقة.
+        - paragraph [ref=f14e96]: نسخة تجريبية. المدفوعات محاكاة.
+      - generic [ref=f14e97]:
+        - heading "استكشف" [level=2] [ref=f14e98]
+        - list [ref=f14e99]:
+          - listitem [ref=f14e100]:
+            - link "تصفّح الفعاليات" [ref=f14e101] [cursor=pointer]:
+              - /url: /events
+          - listitem [ref=f14e102]:
+            - link "كيف يعمل" [ref=f14e103] [cursor=pointer]:
+              - /url: /#how
+          - listitem [ref=f14e104]:
+            - link "تذاكري" [ref=f14e105] [cursor=pointer]:
+              - /url: /tickets
+      - generic [ref=f14e106]:
+        - heading "المنظّمون" [level=2] [ref=f14e107]
+        - list [ref=f14e108]:
+          - listitem [ref=f14e109]:
+            - link "افتح حساب منظّم" [ref=f14e110] [cursor=pointer]:
+              - /url: /register?role=ORGANIZER
+          - listitem [ref=f14e111]:
+            - link "المنظّم" [ref=f14e112] [cursor=pointer]:
+              - /url: /login
+          - listitem [ref=f14e113]:
+            - link "تواصل" [ref=f14e114] [cursor=pointer]:
+              - /url: mailto:hello@ems.local
+    - generic [ref=f14e116]:
+      - paragraph [ref=f14e117]: © 2026 EMS. جميع الحقوق محفوظة.
+      - paragraph [ref=f14e118]: نسخة تجريبية. المدفوعات محاكاة.
